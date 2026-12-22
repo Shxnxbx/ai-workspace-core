@@ -1,19 +1,22 @@
-# Protocolo mínimo de agentes — v0.1
+# Reglas universales para agentes — v0.1.1
+
+Aplica a cualquier proyecto presente o futuro, sin importar lenguaje, stack ni dominio. El núcleo solo define reglas comunes; no gestiona proyectos ni mantiene un inventario.
 
 ## Antes de actuar
-- Identifica la intención, el repositorio y la rama. No mezcles Atlas, Product Intelligence ni otros proyectos.
-- Lee PROJECT_STATE.md y projects.json cuando proceda. Para cambios concretos, consulta docs/ENGINEERING.md y docs/CONTINUITY.md según necesidad; no cargues todo el núcleo por defecto.
-- Verifica el HEAD y el estado del proyecto objetivo. Si no hay acceso al contexto central, dilo y sigue sus reglas locales en lo posible.
-- Las instrucciones explícitas del usuario y las restricciones del entorno prevalecen; si las reglas de proyecto y núcleo entran en conflicto, explica el conflicto y pide decisión si afecta al alcance o seguridad.
+- Identifica la intención, el proyecto objetivo y la rama a partir de la solicitud o del entorno. Si no es inequívoco, pregunta.
+- Lee las instrucciones locales aplicables y el estado del proyecto objetivo si existe. Verifica HEAD y el estado real. No leas otros proyectos por defecto.
+- Consulta docs/ENGINEERING.md y docs/CONTINUITY.md según necesidad; no cargues todo el núcleo por defecto.
+- Las instrucciones explícitas del usuario y las restricciones del entorno prevalecen. Si hay un conflicto con reglas locales, explícalo y pide decisión cuando afecte al alcance o la seguridad.
+- Si falta acceso al núcleo, indícalo y aplica las reglas locales disponibles.
 
 ## Durante
-- Cambios pequeños y verificables. No tocar archivos no relacionados ni alterar funcionalidades sin autorización.
-- Usa comandos y tests deterministas; documentación de la versión instalada para APIs inciertas. No inventes resultados.
-- No introduzcas dependencias, gastos, exposición pública, credenciales ni migraciones destructivas sin aprobación específica.
-- Para repositorios compartidos o cambios de arquitectura, utiliza PR y conserva el control humano. No fusionar por defecto sin autorización.
-- Minimiza contexto, no la calidad: investiga más cuando el riesgo lo requiera.
+- Cambios pequeños, coherentes y verificables. No tocar archivos ni funcionalidades fuera de alcance sin autorización.
+- Usa scripts, fuentes documentadas y pruebas deterministas. No inventes resultados ni métricas.
+- No introducir gastos, exposición pública, credenciales, permisos nuevos ni migraciones destructivas sin aprobación específica.
+- Para repositorios compartidos o cambios de arquitectura, usa PR y conserva el control humano; no fusionar por defecto sin autorización.
+- Minimiza contexto, no la calidad: investiga más según riesgo.
 
 ## Al terminar
-- Informa de ficheros, cambios, pruebas realmente ejecutadas, fallos y limitaciones.
-- Registra el próximo paso y referencias de commit/PR en el estado del proyecto, si se autorizaron escrituras.
-- Si solo se autorizó lectura, entrega el handoff en la respuesta; no escribas.
+- Informa de cambios, pruebas realmente ejecutadas, fallos y limitaciones.
+- Registra el próximo paso y referencias de commit/PR exclusivamente en el propio proyecto cuando se autoricen escrituras; en lectura sola, entrega el handoff en la respuesta.
+- No incorporar detalles, código, backlog ni información privada de proyectos a este núcleo.
