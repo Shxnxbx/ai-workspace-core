@@ -6,7 +6,8 @@ REQUIRED = (
     "README.md", "AGENTS.md", "PROJECT_STATE.md",
     "docs/CONTINUITY.md", "docs/ENGINEERING.md",
     "templates/AGENTS.md", "templates/PROJECT_STATE.md",
-    "skills/handoff/SKILL.md",
+    "skills/handoff/SKILL.md", "playbooks/change.md", "playbooks/review.md",
+    "playbooks/research.md", "scripts/install_global.py", "tests/test_core.py",
 )
 
 def validate():
@@ -14,6 +15,8 @@ def validate():
               if not (ROOT / p).is_file() or not (ROOT / p).stat().st_size]
     if (ROOT / "projects.json").exists():
         errors.append("The core must not contain a centralized project registry.")
+    if (ROOT / "AGENTS.md").is_file() and (ROOT / "AGENTS.md").stat().st_size > 2048:
+        errors.append("Global guidance exceeds the 2 KiB budget.")
     return errors
 
 if __name__ == "__main__":
