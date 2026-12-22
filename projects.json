@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "projects": [
+    {
+      "id": "atlas",
+      "name": "Framework Atlas",
+      "repository": "Shxnxbx/framework-atlas",
+      "visibility": "private",
+      "branch": "main",
+      "identity": "verified",
+      "integration": "pending",
+      "purpose": "Marco de análisis; metodología propia"
+    },
+    {
+      "id": "product-intelligence",
+      "name": "Product Intelligence",
+      "repository": "Shxnxbx/atlas-product-intelligence",
+      "visibility": "private",
+      "branch": "main",
+      "identity": "verified",
+      "integration": "pending",
+      "purpose": "Analizador de productos; proyecto separado de Atlas"
+    },
+    {
+      "id": "cinevalor",
+      "name": "CineValor",
+      "repository": "Shxnxbx/cinevalor",
+      "visibility": "private",
+      "branch": "main",
+      "identity": "verified",
+      "integration": "pending",
+      "purpose": "Tasación de películas y productos audiovisuales"
+    },
+    {
+      "id": "dnd",
+      "name": "D&D (repositorio confirmado)",
+      "repository": "Shxnxbx/dnd",
+      "visibility": "public",
+      "branch": "main",
+      "identity": "verified",
+      "integration": "pending",
+      "purpose": "Repositorio D&D; no confundir con dnd-web colaborativo"
+    },
+    {
+      "id": "dnd-web",
+      "name": "D&D Web",
+      "repository": null,
+      "visibility": "unknown",
+      "branch": null,
+      "identity": "pending",
+      "integration": "pending",
+      "purpose": "Web colaborativa; confirmar propietario y repo exactos"
+    },
+    {
+      "id": "rol-toolkit",
+      "name": "Rol Toolkit 5e",
+      "repository": null,
+      "visibility": "unknown",
+      "branch": null,
+      "identity": "pending",
+      "integration": "pending",
+      "purpose": "Aplicación Flutter; confirmar repo y permisos"
+    },
+    {
+      "id": "ecommerce",
+      "name": "Ecommerce Medusa",
+      "repository": null,
+      "visibility": "unknown",
+      "branch": null,
+      "identity": "pending",
+      "integration": "pending",
+      "purpose": "Tienda Medusa; confirmar repo y permisos"
+    }
+  ]
+}
