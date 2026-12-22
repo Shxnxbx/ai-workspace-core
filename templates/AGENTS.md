@@ -1,9 +1,11 @@
-# Instrucciones del proyecto (plantilla)
+# Reglas específicas del proyecto
 
-Completar alcance, comandos y riesgos específicos dentro del repositorio de cada proyecto. Esta plantilla sirve para cualquier proyecto presente o futuro; no es necesario registrarlo en el núcleo.
-- Contexto común privado (si autorizado): Shxnxbx/ai-workspace-core, main o versión aprobada. Leer AGENTS.md central explícitamente; si no disponible, reportar el bloqueo.
-- Leer PROJECT_STATE.md y comprobar HEAD antes de trabajar.
-- Comandos reproducibles: [completar].
-- Áreas sensibles y reglas locales: [completar].
-- Cierre: actualizar PROJECT_STATE.md con pruebas, riesgos y próximo paso cuando se autorice.
-No sustituir instrucciones existentes sin revisión. Para proyectos públicos, usar una versión sin datos ni referencias privadas si procede, previa aprobación.
+Si existe guía global del núcleo, no duplicarla. Si no existe y se autoriza acceso, consultar Shxnxbx/ai-workspace-core (versión aprobada). No exponer referencias privadas en repos públicos.
+
+- Objetivo y límites del proyecto:
+- Requisitos/contratos y documentación a consultar:
+- Comandos exactos de compilación, lint y test:
+- Restricciones de dominio, despliegue y política de ramas:
+- Estado local y referencias:
+
+Conservar excepciones específicas; al migrar un proyecto, verificar equivalencia y obtener revisión antes de retirar una regla.

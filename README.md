@@ -1,28 +1,40 @@
-# AI Workspace Core — v0.1.1
+# AI Workspace Core — v0.2.0
 
-Núcleo privado de reglas, métodos, estándares y skills reutilizables para TODOS los proyectos actuales y futuros. Independiente de cualquier aplicación, dominio o tecnología.
+Reglas comunes para todos los proyectos, con carga bajo demanda. Sin inventario, estado de aplicaciones ni código de otros proyectos.
 
-## Separación de responsabilidades
+## Cómo funciona
 
-- **Núcleo:** reglas universales, estándares de ingeniería, protocolos y plantillas.
-- **Cada proyecto:** requisitos, arquitectura, código, dependencias, decisiones, estado y backlog propios.
-- **Sesión:** objetivo y alcance concretos, evidencia y handoff.
+- [AGENTS.md](AGENTS.md): reglas breves y selección por tipo de tarea; se leen siempre.
+- [playbooks/](playbooks/): cambio de código, revisión, investigación. Leer solo el aplicable (o combinar si el riesgo lo justifica).
+- [docs/ENGINEERING.md](docs/ENGINEERING.md) y [docs/CONTINUITY.md](docs/CONTINUITY.md): referencia transversal y traspaso.
+- [templates/](templates/): contienen únicamente la estructura para reglas y estado locales.
 
-El núcleo no administra repositorios, no contiene un inventario de proyectos, ni almacena el estado, datos o código de proyectos individuales. Incorporar un proyecto nuevo no requiere cambiar este núcleo.
+No incrementar las reglas siempre cargadas cuando una regla sea específica de una tarea. No duplicar reglas comunes en nuevos proyectos; las locales existentes deben revisarse antes de migrar o eliminar nada. El núcleo no sustituye contratos, decisiones o protocolos de dominio.
 
-## Arranque desde cualquier dispositivo
+## Codex en ordenador (una vez)
 
-> Consulta Shxnxbx/ai-workspace-core, main (o la versión aprobada) y lee AGENTS.md. Aplica sus reglas al repositorio de esta tarea; identifica el repositorio y la rama a partir de mi solicitud o del entorno, lee sus instrucciones locales y estado si existe, y verifica HEAD. Si no puedes acceder al núcleo o identificar el proyecto, indícalo. No cargues otros proyectos ni supongas información del historial.
+Clonar el núcleo privado y revisar el commit aprobado, desde una ubicación estable:
 
-- Leer [AGENTS.md](AGENTS.md) como punto de entrada y cargar únicamente los documentos relevantes.
-- Aplicar [docs/ENGINEERING.md](docs/ENGINEERING.md) y [docs/CONTINUITY.md](docs/CONTINUITY.md) según corresponda.
-- Para un proyecto nuevo, adaptar las [plantillas](templates/) dentro de su propio repositorio; no copiar datos ni referencias privadas a repos públicos.
-- [PROJECT_STATE.md](PROJECT_STATE.md) describe únicamente la evolución de este núcleo.
+```powershell
+git clone https://github.com/Shxnxbx/ai-workspace-core.git
+cd ai-workspace-core
+python scripts/install_global.py --apply
+python scripts/install_global.py --check
+```
 
-El acceso al núcleo tiene que estar autorizado y disponible en cada entorno. No sincroniza chats ni instala skills automáticamente.
+El instalador escribe la guía corta en CODEX_HOME/AGENTS.md (por defecto ~/.codex/AGENTS.md) e incluye la ruta absoluta del clon para módulos bajo demanda. No clona, ejecuta Codex, cambia permisos, instala dependencias ni modifica proyectos. Rechaza una guía global ajena/editada y avisa si existe un override activo; integrar esas reglas manualmente antes de volver a ejecutar. No copia los playbooks al prompt.
 
-## Validación
+Abrir una sesión nueva de Codex en cualquier proyecto y pedir: "Enumera las reglas globales y locales activas y qué módulo cargarías para corregir un bug; no edites nada". Comprobar la ruta del núcleo. La instalación no está demostrada hasta realizar esta prueba en el equipo.
 
-`python scripts/validate.py` (Python 3, sin dependencias externas).
+Al actualizar: revisar la versión, git pull --ff-only en el clon y repetir --apply y --check; iniciar otra sesión. No actualizar automáticamente por tarea. Si se mueve el clon, repetir la instalación. No publicar la ubicación privada en repos públicos.
 
-No almacenar claves, secretos, datos personales ni conversaciones completas. Las herramientas externas son opcionales, sujetas a disponibilidad, permisos, coste y necesidad.
+## ChatGPT móvil o entornos sin el instalador
+
+> Consulta Shxnxbx/ai-workspace-core en main (o versión aprobada) y lee solo AGENTS.md. Aplica la ruta pertinente según mi tarea y las reglas locales del proyecto. Si falta acceso, dilo.
+
+## Validación del núcleo
+
+`python scripts/validate.py`
+`python -m unittest discover -s tests -v`
+
+La guía global tiene un límite de tamaño estructural de 2 KiB antes de añadir la ruta local. Es un presupuesto de bytes, no una medición de tokens ni una garantía de consumo. Comparar tareas equivalentes por contexto cargado, coste/uso disponible, iteraciones y calidad antes de afirmar ahorro real.
