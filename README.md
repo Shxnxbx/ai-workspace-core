@@ -1,26 +1,28 @@
-# AI Workspace Core — v0.1.0
+# AI Workspace Core — v0.1.1
 
-Núcleo privado de continuidad y trabajo asistido por IA. No es Atlas ni Product Intelligence: establece la infraestructura común, sin copiar su lógica.
+Núcleo privado de reglas, métodos, estándares y skills reutilizables para TODOS los proyectos actuales y futuros. Independiente de cualquier aplicación, dominio o tecnología.
 
-## Inicio rápido
+## Separación de responsabilidades
 
-1. Lee [AGENTS.md](AGENTS.md) y [PROJECT_STATE.md](PROJECT_STATE.md).
-2. Identifica el proyecto en [projects.json](projects.json). No leas repositorios ajenos a la tarea.
-3. Sigue el [protocolo de continuidad](docs/CONTINUITY.md) y las reglas de [eficiencia y calidad](docs/ENGINEERING.md).
-4. Si el proyecto aún no está integrado, propón una PR con los archivos de [templates](templates/) antes de modificar su código.
-5. Actualiza el estado del proyecto y las referencias de evidencia al cerrar tareas.
+- **Núcleo:** reglas universales, estándares de ingeniería, protocolos y plantillas.
+- **Cada proyecto:** requisitos, arquitectura, código, dependencias, decisiones, estado y backlog propios.
+- **Sesión:** objetivo y alcance concretos, evidencia y handoff.
 
-**Prompt de arranque desde cualquier dispositivo:**
+El núcleo no administra repositorios, no contiene un inventario de proyectos, ni almacena el estado, datos o código de proyectos individuales. Incorporar un proyecto nuevo no requiere cambiar este núcleo.
 
-> Lee Shxnxbx/ai-workspace-core, rama main: AGENTS.md y projects.json. Localiza el repositorio de mi tarea, verifica su rama y estado real, lee sus instrucciones y archivos relevantes. Si no puedes acceder a alguno, indícalo. Continúa sin asumir información del historial ni hacer cambios fuera del alcance.
+## Arranque desde cualquier dispositivo
 
-La conexión a GitHub y el acceso al núcleo deben estar disponibles en cada entorno. No existe sincronización automática de chats ni instalación automática de skills por alojarlas aquí. Antes de usar el prompt en main, la PR inicial tiene que integrarse.
+> Consulta Shxnxbx/ai-workspace-core, main (o la versión aprobada) y lee AGENTS.md. Aplica sus reglas al repositorio de esta tarea; identifica el repositorio y la rama a partir de mi solicitud o del entorno, lee sus instrucciones locales y estado si existe, y verifica HEAD. Si no puedes acceder al núcleo o identificar el proyecto, indícalo. No cargues otros proyectos ni supongas información del historial.
+
+- Leer [AGENTS.md](AGENTS.md) como punto de entrada y cargar únicamente los documentos relevantes.
+- Aplicar [docs/ENGINEERING.md](docs/ENGINEERING.md) y [docs/CONTINUITY.md](docs/CONTINUITY.md) según corresponda.
+- Para un proyecto nuevo, adaptar las [plantillas](templates/) dentro de su propio repositorio; no copiar datos ni referencias privadas a repos públicos.
+- [PROJECT_STATE.md](PROJECT_STATE.md) describe únicamente la evolución de este núcleo.
+
+El acceso al núcleo tiene que estar autorizado y disponible en cada entorno. No sincroniza chats ni instala skills automáticamente.
 
 ## Validación
 
 `python scripts/validate.py` (Python 3, sin dependencias externas).
 
-## Límites
-- El repositorio de cada proyecto es autoridad sobre su implementación; este núcleo es autoridad sobre convenciones comunes aprobadas.
-- Nunca subir API keys, tokens, contraseñas, datos personales ni conversaciones completas.
-- Los complementos Context7, Firecrawl y FMP son herramientas opcionales cuando estén accesibles; no sustituir evidencia faltante por suposiciones.
+No almacenar claves, secretos, datos personales ni conversaciones completas. Las herramientas externas son opcionales, sujetas a disponibilidad, permisos, coste y necesidad.
