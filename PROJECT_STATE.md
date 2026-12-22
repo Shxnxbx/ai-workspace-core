@@ -1,8 +1,8 @@
 # Estado del núcleo
 
-- Versión propuesta: 0.2.0.
-- Objetivo: menor contexto suficiente y mayor calidad mediante reglas base compactas y procedimientos bajo demanda.
-- No gestiona proyectos; las reglas repetibles se centralizan, el dominio y el estado siguen locales.
-- Incluye instalación global opt-in para Codex local y validación automatizada.
-- Siguiente: aprobar la PR, probar instalación/selección en el ordenador y comprobar acceso móvil. Después auditar instrucciones redundantes de repositorios uno a uno sin eliminar reglas específicas.
-- Limitación: no se ha medido consumo real ni verificado el cliente de escritorio. Los playbooks se cargan por instrucción, no por una integración automática de skills.
+- Versión propuesta: 0.3.0.
+- v0.2 aporta reglas base breves, procedimientos bajo demanda e instalador opt-in.
+- v0.3 aporta migración segura de reglas redundantes y comparador reproducible de contexto.
+- No se gestionan ni guardan datos de proyectos individuales.
+- Siguiente: probar instalación en un equipo real y elegir una tarea piloto; medir carga y calidad antes/después, luego proponer la migración local en su propia PR.
+- Limitaciones: no se ha verificado el cliente de escritorio ni medido consumo real de tokens. Los procedimientos se seleccionan por instrucciones, no por una integración automática de skills.

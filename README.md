@@ -1,4 +1,4 @@
-# AI Workspace Core — v0.2.0
+# AI Workspace Core — v0.3.0
 
 Reglas comunes para todos los proyectos, con carga bajo demanda. Sin inventario, estado de aplicaciones ni código de otros proyectos.
 
@@ -31,6 +31,10 @@ Al actualizar: revisar la versión, git pull --ff-only en el clon y repetir --ap
 ## ChatGPT móvil o entornos sin el instalador
 
 > Consulta Shxnxbx/ai-workspace-core en main (o versión aprobada) y lee solo AGENTS.md. Aplica la ruta pertinente según mi tarea y las reglas locales del proyecto. Si falta acceso, dilo.
+
+## Migrar reglas existentes y medir
+
+Antes de retirar una regla local, sigue [docs/MIGRATION.md](docs/MIGRATION.md). El comparador `scripts/context_budget.py` cuantifica exclusivamente bytes de archivos que se le indican; no estima tokens ni inspecciona el proyecto automáticamente.
 
 ## Validación del núcleo
 
