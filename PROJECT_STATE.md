@@ -1,8 +1,8 @@
 # Estado del núcleo
 
-- Versión propuesta: 0.3.0.
-- v0.2 aporta reglas base breves, procedimientos bajo demanda e instalador opt-in.
-- v0.3 aporta migración segura de reglas redundantes y comparador reproducible de contexto.
-- No se gestionan ni guardan datos de proyectos individuales.
-- Siguiente: probar instalación en un equipo real y elegir una tarea piloto; medir carga y calidad antes/después, luego proponer la migración local en su propia PR.
-- Limitaciones: no se ha verificado el cliente de escritorio ni medido consumo real de tokens. Los procedimientos se seleccionan por instrucciones, no por una integración automática de skills.
+- Versión propuesta: 0.4.0.
+- Objetivo: vía directa de bajo riesgo, procedimientos especializados solo cuando aportan valor y medición verificable de contexto y uso.
+- v0.3 aporta migración segura y comparación de bytes; v0.4 incorpora analizador de eventos Codex JSONL y refina la guía de arranque.
+- Sin inventarios ni estados de aplicaciones.
+- Siguiente: validar instalación en PC, medir dos ejecuciones equivalentes con el contador real y repetir en tareas complejas.
+- Limitación: el cliente de prueba de este entorno no pudo inicializar su estado; no emitió eventos de uso. No se ha medido ahorro real de tokens.

@@ -9,6 +9,7 @@ REQUIRED = (
     "skills/handoff/SKILL.md", "playbooks/change.md", "playbooks/review.md",
     "playbooks/research.md", "scripts/install_global.py", "tests/test_core.py",
     "docs/MIGRATION.md", "scripts/context_budget.py", "tests/test_context_budget.py",
+    "scripts/token_usage.py", "tests/test_token_usage.py",
 )
 
 def validate():
