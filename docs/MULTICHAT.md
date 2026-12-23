@@ -42,4 +42,4 @@ Los datos del ejemplo son ficticios. El programa no autentica actores ni comprue
 
 Si se interrumpe una escritura o no llega el recibo, consultar primero handoff e history. La transacción puede haberse confirmado antes del fallo de salida. No repetir sin comprobar la versión.
 
-Ejecutar python -B -m unittest discover -s tests desde la copia de desarrollo. Comprobar recepción efectiva con una tarea sintética y un retorno independiente. El tiempo registrado es UTC. No hay sincronización automática, revisión criptográfica de identidades ni monitor en segundo plano. Para abandonar la propuesta basta con dejar de invocar el programa. Conservar el registro local conforme a las decisiones del usuario.
+Ejecutar python -B -m unittest discover -s tests desde la copia de desarrollo. Comprobar recepción efectiva con una tarea sintética y un retorno independiente. El tiempo registrado es UTC. El registro por sí solo no sincroniza ni autentica identidades. El [monitor opcional](BACKGROUND.md) añade seguimiento y coordinación acotada. Para abandonar la propuesta basta con dejar de invocar el programa. Conservar el registro local conforme a las decisiones del usuario.

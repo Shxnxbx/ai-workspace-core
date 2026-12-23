@@ -1,10 +1,15 @@
 # Estado del núcleo
 
-## 0.12.0 en revisión
+## 0.13.0 en revisión
+
+- Base ab6f0e9. Monitor local limitado y entrega por turnos correlacionados con dos chats. Ver docs/BACKGROUND.md. Sin programación persistente ni permisos nuevos.
+- Ensayo sintético entre chats completado. Pendiente de decisión humana.
+
+## 0.12.0
 
 - Base 2f92e36, PR #11 integrada. Coordinación local por proyecto en docs/MULTICHAT.md y scripts/chat_tasks.py. Sin activación automática.
-- Ensayo sintético de traspaso entre contextos con devolución y corrección. Pendiente de verificar el transporte entre chats persistentes del cliente. El registro no autentica actores ni concede autorización.
-- Siguiente paso tras revisión y aprobación humana: comprobar el flujo de recepción con dos conversaciones autorizadas. No fusionar o instalar por inferencia.
+- Ensayo sintético de traspaso entre contextos con devolución y corrección. Transporte entre dos chats persistentes verificado en una prueba local. El registro no autentica actores ni concede autorización.
+- PR #12 fusionada. La recepción requiere confirmación efectiva.
 
 ## 0.11.0
 
