@@ -1,4 +1,4 @@
-# AI Workspace Core — v0.6.0
+# AI Workspace Core — v0.7.0
 
 Reglas comunes para todos los proyectos, con carga bajo demanda. Sin inventario, estado de aplicaciones ni código de otros proyectos.
 
@@ -57,6 +57,10 @@ Antes de retirar una regla local, sigue [docs/MIGRATION.md](docs/MIGRATION.md). 
 ## Selección de herramientas
 
 La guía [TOOL_SELECTION](docs/TOOL_SELECTION.md) define la selección por fuente de verdad, disponibilidad, permisos, coste y verificación. `scripts/select_tools.py` es un planificador determinista opcional: recibe una intención y un inventario explícito, devuelve la ruta recomendada y alternativas; no descubre ni llama servicios. No cargarlo para una tarea evidente.
+
+## Recuperación de fallos y arquitectura de agentes
+
+[FAILURE_RECOVERY](docs/FAILURE_RECOVERY.md) define cómo evitar bucles, duplicación de escrituras y falsos éxitos. `scripts/failure_recovery.py` recomienda un siguiente paso a partir de evidencia explícita; no ejecuta acciones. [AGENTS_ARCHITECTURE](docs/AGENTS_ARCHITECTURE.md) describe perfiles reutilizables y contratos de colaboración, sin activar agentes ni delegar automáticamente.
 
 ## Evaluaciones de calidad
 
