@@ -17,7 +17,9 @@ class ReleaseTests(unittest.TestCase):
         for bad in ([end], [event], [event, event, end]):
             with self.assertRaises(ValueError):
                 cli_check.verify(bad, "heading")
-        for change in (dict(exit_code=1), dict(command="echo"), dict(aggregated_output="other")):
+        for change in (dict(exit_code=1), dict(command="echo"), dict(aggregated_output="other"),
+                       dict(command="Write-Output 'heading' # " + cli_check.COMMAND),
+                       dict(command=cli_check.COMMAND + "; echo heading")):
             with self.assertRaises(ValueError):
                 cli_check.verify([dict(event, item=command | change), end], "heading")
 
@@ -85,6 +87,14 @@ class ReleaseTests(unittest.TestCase):
             path.write_text(path.read_text().replace('"cached_input_tokens": 5', '"cached_input_tokens": '+new))
             with self.assertRaises(ValueError):
                 tree_usage.read_trace(path)
+
+    def test_orphan_or_repeated_function_events(self):
+        path = self.trace()
+        rows = path.read_text().splitlines()
+        for bad in (rows[:2]+rows[3:], rows[:3]+rows[4:], rows[:4]+rows[3:]):
+            path.write_text('\n'.join(bad))
+            with self.assertRaises(ValueError):
+                tree_usage.aggregate([path])
 
     def test_incomplete_or_duplicate_usage(self):
         path = self.trace(True)

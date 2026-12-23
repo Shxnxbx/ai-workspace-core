@@ -16,8 +16,11 @@ def verify(events, expected):
     if not events or events[-1]["type"] != "turn.completed" or len(commands) != 1:
         raise ValueError("Missing completion or unexpected command count")
     result = commands[0]
+    shell = Path(os.environ.get("SystemRoot", "C:/Windows")) / "System32/WindowsPowerShell/v1.0/powershell.exe"
+    accepted = {COMMAND, f'"{shell}" -Command \'{COMMAND}\'', f'"{shell}" -Command "{COMMAND}"'}
     if (result["exit_code"] != 0 or result["status"] != "completed"
-            or COMMAND not in result["command"] or result["aggregated_output"].strip() != expected):
+            or result["command"].casefold() not in {cmd.casefold() for cmd in accepted}
+            or result["aggregated_output"].strip() != expected):
         raise ValueError("CLI read not verified")
 
 

@@ -24,7 +24,7 @@ def read_trace(path):
     done = False
     usage = dict.fromkeys(KEYS, 0)
     calls = 0
-    pending, children = {}, {}
+    pending, children, seen = {}, {}, set()
     with path.open(encoding="utf-8-sig") as stream:
         for line in stream:
             row = json.loads(line)
@@ -48,13 +48,18 @@ def read_trace(path):
                     usage = {k: usage[k] + delta[k] for k in KEYS}
                     require(usage == counters(info["total_token_usage"]))
                     calls += 1
-            elif kind == "response_item" and event == "function_call" and p["name"] == "spawn_agent":
-                require(turn and not done and p["call_id"] not in pending)
-                pending[p["call_id"]] = json.loads(p["arguments"]).get("agent_type")
-            elif kind == "response_item" and event == "function_call_output" and p["call_id"] in pending:
+            elif kind == "response_item" and event == "function_call":
+                require(turn and not done and p["call_id"] and p["call_id"] not in seen)
+                seen.add(p["call_id"])
+                pending[p["call_id"]] = (p["name"], p["arguments"])
+            elif kind == "response_item" and event == "function_call_output":
+                require(not done and p["call_id"] in pending)
+                tool, arguments = pending.pop(p["call_id"])
+                if tool != "spawn_agent":
+                    continue
                 name = json.loads(p["output"])["task_name"]
-                require(not done and name and name not in children)
-                children[name] = pending.pop(p["call_id"])
+                require(name and name not in children)
+                children[name] = json.loads(arguments).get("agent_type")
     require(done and not pending)
     return meta, children, dict(calls=calls, **usage)
 
