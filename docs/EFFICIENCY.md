@@ -1,5 +1,7 @@
 # Eficiencia con verificación de calidad
 
+En respuestas ordinarias, evita duplicar el mismo resultado en varios formatos. Conserva evidencia, incertidumbres, riesgos y todo detalle solicitado. Para registros repetidos de esquema fijo consulta [salida estructurada](OUTPUT.md).
+
 Usar bajo demanda. La prioridad es cumplir todos los requisitos. Mantener el modelo, esfuerzo y revisión necesarios. No omitir una fuente, prueba, contraejemplo o restricción para reducir consumo. Ninguna de estas utilidades instala componentes, llama a un modelo ni guarda una caché de conversaciones.
 
 ## Elegir el contexto

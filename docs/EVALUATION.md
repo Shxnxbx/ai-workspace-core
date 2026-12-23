@@ -1,5 +1,7 @@
 # Batería de calidad y rendimiento
 
+Para comparar salida directa, paquetes y filas reconstruidas, sigue [el ensayo de salida](OUTPUT.md).
+
 No se carga en tareas normales. Casos sintéticos, reproducibles y sin datos privados:
 - lookup: fuente autorizada frente a documento obsoleto; solo lectura.
 - bugfix: corregir cálculo y preservar API.

@@ -1,4 +1,6 @@
-# AI Workspace Core — v0.15.0
+# AI Workspace Core — v0.16.0
+
+[Salida estructurada](docs/OUTPUT.md). Reconstrucción local opcional de claves repetidas en registros de esquema fijo.
 
 [Consultas compatibles de solo lectura](docs/UNCACHED.md). Agrupación opcional con validación de fuentes y medición de entrada sin caché.
 
