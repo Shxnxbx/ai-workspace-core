@@ -35,11 +35,7 @@ def report(case, target, variant, fingerprint, answer, usage, seconds, commands,
     return result
 
 
-def score_trace(case, target, variant, trace, fingerprint, seconds, settings):
-    trace = trace.resolve()
-    if trace.is_relative_to(target.resolve()):
-        raise ValueError("Keep traces outside the fixture")
-    raw = trace.read_bytes()
+def trace_result(raw, *, tool_free=False):
     usage = token_usage.parse_data(raw)
     encoding = "utf-16" if raw.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8-sig"
     events = [json.loads(line, object_pairs_hook=quality_usage.unique)
@@ -61,6 +57,8 @@ def score_trace(case, target, variant, trace, fingerprint, seconds, settings):
             raise ValueError("Unexpected event")
         item = event["item"]
         category = item["type"]
+        if tool_free and category not in ("agent_message", "reasoning", "error"):
+            raise ValueError("Unexpected tool in a self-contained trial")
         if not started and category != "error":
             raise ValueError("Item before turn")
         if category not in ("agent_message", "reasoning", "command_execution", "tool_call", "error"):
@@ -90,12 +88,20 @@ def score_trace(case, target, variant, trace, fingerprint, seconds, settings):
     if pending or len(messages) != 1 or events[-1]["type"] != "turn.completed":
         raise ValueError("Expected one completed, non-delegated read-only trial")
     commands = sum(i["type"] == "command_execution" for i in items)
+    return messages[0], usage, commands, hashlib.sha256(events[0]["thread_id"].encode()).hexdigest()
+
+
+def score_trace(case, target, variant, trace, fingerprint, seconds, settings):
+    trace = trace.resolve()
+    if trace.is_relative_to(target.resolve()):
+        raise ValueError("Keep traces outside the fixture")
+    message, usage, commands, trace_id = trace_result(trace.read_bytes())
     import tempfile
     with tempfile.TemporaryDirectory() as folder:
         answer = Path(folder) / "answer.json"
-        answer.write_text(messages[0], encoding="utf8")
+        answer.write_text(message, encoding="utf8")
         result = report(case, target, variant, fingerprint, answer, usage, seconds, commands, settings)
-        result["trace_id"] = hashlib.sha256(events[0]["thread_id"].encode()).hexdigest()
+        result["trace_id"] = trace_id
         return result
 
 

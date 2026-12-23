@@ -9,6 +9,8 @@ Usar bajo demanda. La prioridad es cumplir todos los requisitos. Mantener el mod
 - Para escritura, archivos extensos, datos sensibles o fuentes inciertas usar el flujo normal. Buscar primero el símbolo, rango o diferencia relevante. Ampliar cuando el contexto afecte a la conclusión. Las reglas locales y la revisión independiente se mantienen.
 - Cambiar de chat cuando el historial irrelevante interfiera con el objetivo o se necesite independencia. Pasar objetivo, límites, revisión, criterios, evidencia verificable, incertidumbre y siguiente paso. No transferir conclusiones como prueba ni copiar conversaciones completas.
 
+Para varias consultas compatibles antes de iniciar sesiones, consultar [UNCACHED](UNCACHED.md). Separar siempre a quien implementa de quien verifica.
+
 ## Fuentes de solo lectura
 
 Desde la raíz del proyecto y con una lista explícita de archivos de confianza autorizados para el destinatario, indicar la ruta del script en $tool. Comprobar antes la sensibilidad del contenido. El programa no identifica secretos ni concede permisos. No usar con árboles que terceros puedan modificar durante la lectura.

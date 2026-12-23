@@ -1,4 +1,6 @@
-# AI Workspace Core — v0.14.0
+# AI Workspace Core — v0.15.0
+
+[Consultas compatibles de solo lectura](docs/UNCACHED.md). Agrupación opcional con validación de fuentes y medición de entrada sin caché.
 
 [Uso eficiente de fuentes y traspasos](docs/EFFICIENCY.md). Preparación opcional de archivos pequeños de solo lectura y comparación de consumo condicionada a la calidad.
 

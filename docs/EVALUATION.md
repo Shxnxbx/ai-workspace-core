@@ -9,6 +9,8 @@ No se carga en tareas normales. Casos sintéticos, reproducibles y sin datos pri
 
 Para comparar fuentes explícitas pequeñas con lectura directa, aplicar [EFFICIENCY](EFFICIENCY.md) en los casos de solo lectura.
 
+Para comparar consultas individuales con un lote equivalente usar [UNCACHED](UNCACHED.md).
+
 ## Ensayo controlado
 Desde el núcleo, preparar dos carpetas nuevas por caso, fuera de repositorios reales. Ejemplo:
 ```
