@@ -1,4 +1,6 @@
-# AI Workspace Core — v0.17.0
+# AI Workspace Core — v0.18.0
+
+[Comparación con ejecución directa](docs/DIRECT.md). Series por proyecto con control de agrupación, calidad, reintentos, tiempo y consumo.
 
 [Contexto selectivo y medición por tarea](docs/FOCUS.md). Extractos con revisión y reutilización de evidencia verificada.
 
