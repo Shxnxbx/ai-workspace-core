@@ -1,4 +1,4 @@
-# AI Workspace Core — v0.8.0
+# AI Workspace Core — v0.9.0
 
 Reglas comunes para todos los proyectos, con carga bajo demanda. Sin inventario, estado de aplicaciones ni código de otros proyectos.
 
@@ -65,6 +65,10 @@ La guía [TOOL_SELECTION](docs/TOOL_SELECTION.md) define la selección por fuent
 ## Verificador reutilizable
 
 El [perfil Codex](agents/verifier.toml) y la [skill](skills/verifier/SKILL.md) comparten exactamente las instrucciones de revisión. Cargar solo cuando la revisión independiente aporte valor. [Configuración y uso](docs/VERIFIER.md).
+
+## Orquestación y primera puesta en marcha
+
+[ORCHESTRATION](docs/ORCHESTRATION.md) define cuándo el agente principal pasa a coordinar, cómo delegar y cómo cerrar sin falsos éxitos. No instala un segundo coordinador ni requiere especialistas en consultas triviales. [DESKTOP_SETUP](docs/DESKTOP_SETUP.md) permite retomar la configuración desde cualquier dispositivo, sin depender de un chat previo.
 
 ## Evaluaciones de calidad
 

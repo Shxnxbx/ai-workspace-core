@@ -1,8 +1,8 @@
 # Estado del núcleo
 
-- Versión propuesta: 0.8.0.
-- Prioridad absoluta: calidad antes que tokens.
-- Añade primer perfil de agente Codex (Verificador), skill equivalente, instalación local opt-in y guía de uso.
-- Una prueba independiente con un caso ficticio detectó falta de evidencia; no se ha demostrado generalización, ahorro de tokens ni disponibilidad en todos los entornos.
-- Siguiente: probar instalación global en PC y verificar invocación real del perfil; revisar si el cliente ofrece acceso a skill personal.
-- Limitación: el intento de activar la skill personal desde el entorno remoto no se completó; perfil del repositorio disponible tras aprobación.
+- Versión propuesta: 0.9.0, dependiente de la PR del verificador v0.8.
+- Prioridad absoluta: calidad antes que tokens; núcleo universal sin inventario ni datos de otros proyectos.
+- Implementado por reglas: selección condicional de delegación, handoff, integración y puerta de calidad; el coordinador es el agente principal.
+- Perfil verifier y skill equivalente definidos en v0.8; una prueba ficticia independiente favorable, sin generalización demostrada.
+- Siguiente: desde Codex PC seguir docs/DESKTOP_SETUP.md, comprobar instalación y delegación real, después evaluación comparativa y nuevos perfiles según evidencia.
+- Pendiente: instalación en PC, disponibilidad y emparejamiento remoto, medición de tokens agregados y pruebas reales de orquestación. No hay agentes en segundo plano ni automatización entre chats ordinarios.
