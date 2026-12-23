@@ -10,6 +10,8 @@ REQUIRED = (
     "playbooks/research.md", "scripts/install_global.py", "tests/test_core.py",
     "docs/MIGRATION.md", "scripts/context_budget.py", "tests/test_context_budget.py",
     "scripts/token_usage.py", "tests/test_token_usage.py",
+    "evals/cases.json", "evals/check_code.py", "scripts/evaluate.py",
+    "tests/test_evaluate.py", "docs/EVALUATION.md",
 )
 
 def validate():
