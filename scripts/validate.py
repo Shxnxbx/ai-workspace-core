@@ -3,6 +3,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = (
+    "docs/EFFICIENCY.md", "scripts/source_packet.py", "scripts/packet_trial.py",
+    "scripts/quality_usage.py", "tests/test_efficiency.py",
     "docs/BACKGROUND.md", "scripts/chat_relay.py", "scripts/chat_dispatch.mjs",
     "scripts/chat_local.mjs", "tests/test_chat_relay.py", "tests/chat_dispatch.test.mjs",
     "docs/MULTICHAT.md", "skills/chat-coordination/SKILL.md",

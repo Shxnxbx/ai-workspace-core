@@ -1,4 +1,6 @@
-# AI Workspace Core — v0.13.0
+# AI Workspace Core — v0.14.0
+
+[Uso eficiente de fuentes y traspasos](docs/EFFICIENCY.md). Preparación opcional de archivos pequeños de solo lectura y comparación de consumo condicionada a la calidad.
 
 [Coordinación automática acotada y seguimiento local](docs/BACKGROUND.md). Requiere autorización explícita por tarea y destinos. Desactivada por defecto.
 

@@ -1,9 +1,14 @@
 # Estado del núcleo
 
-## 0.13.0 en revisión
+## 0.14.0 en revisión
+
+- Base dfaf734. Fuentes pequeñas completas, traspaso condicional y comparaciones verificables. Sin instalaciones ni cambios en permisos. Ver docs/EFFICIENCY.md.
+- Pendiente de decisión humana. Las pruebas sintéticas no establecen un ahorro universal.
+
+## 0.13.0
 
 - Base ab6f0e9. Monitor local limitado y entrega por turnos correlacionados con dos chats. Ver docs/BACKGROUND.md. Sin programación persistente ni permisos nuevos.
-- Ensayo sintético entre chats completado. Pendiente de decisión humana.
+- Ensayo sintético entre chats completado. PR #13 integrada.
 
 ## 0.12.0
 

@@ -4,7 +4,9 @@ import json
 from pathlib import Path
 
 def parse_trace(path, expected=None):
-    raw = Path(path).read_bytes()
+    return parse_data(Path(path).read_bytes(), expected)
+
+def parse_data(raw, expected=None):
     encoding = "utf-16" if raw.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8-sig"
     completed = []
     messages = []
