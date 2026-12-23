@@ -1,9 +1,13 @@
 # Estado del núcleo
 
-## 0.14.0 en revisión
+## 0.15.0 en revisión
+
+- Base 55cfcff. Lotes de consultas compatibles de solo lectura. Resultados sintéticos y límites en docs/UNCACHED.md. Pendiente de decisión humana.
+
+## 0.14.0
 
 - Base dfaf734. Fuentes pequeñas completas, traspaso condicional y comparaciones verificables. Sin instalaciones ni cambios en permisos. Ver docs/EFFICIENCY.md.
-- Pendiente de decisión humana. Las pruebas sintéticas no establecen un ahorro universal.
+- Integrada mediante PR #14. Las pruebas sintéticas no establecen un ahorro universal.
 
 ## 0.13.0
 
