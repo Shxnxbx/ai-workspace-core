@@ -73,6 +73,13 @@ class AdaptiveTests(unittest.TestCase):
         self.assertIsNone(trial.compare(direct, candidate)["delta"])
         self.assertFalse(direct["complete"])
 
+    def test_incompatible_decision_facts(self):
+        direct = self.score([self.build("one")], mode="direct")
+        focused = self.build("two", route=self.route(linked=True))
+        candidate = self.score([focused], linked=True)
+        with self.assertRaises(ValueError):
+            trial.compare(direct, candidate)
+
     def test_no_bypass_or_unresolved_findings(self):
         for mode in ("direct", "adaptive"):
             with self.assertRaises(ValueError):

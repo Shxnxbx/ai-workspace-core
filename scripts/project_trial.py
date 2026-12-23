@@ -82,7 +82,8 @@ def score(baseline, mode, facts, attempts, *, seen, interventions):
         prior = checks.copy()
         history.append(prior)
     seen.update(ids)
-    return dict(baseline=baseline.identity, mode=mode, route=route.route, history=history,
+    facts_id = source_packet.fingerprint(json.dumps(facts, sort_keys=True))
+    return dict(baseline=baseline.identity, facts=facts_id, mode=mode, route=route.route, history=history,
                 sessions=sorted(ids), usage=totals, interventions=interventions,
                 rework=len(history)-1, complete=all(prior.values()),
                 autonomous=all(prior.values()) and interventions == 0)
@@ -91,6 +92,7 @@ def score(baseline, mode, facts, attempts, *, seen, interventions):
 def compare(direct, candidate):
     require(direct["mode"] == "direct" and candidate["mode"] == "adaptive")
     require(direct["baseline"] == candidate["baseline"])
+    require(direct["facts"] == candidate["facts"])
     require(set(direct["sessions"]).isdisjoint(candidate["sessions"]))
     require(direct["history"][-1].keys() == candidate["history"][-1].keys())
     exact = direct["complete"] and candidate["complete"]
