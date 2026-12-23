@@ -115,6 +115,12 @@ def change(db, coordinator, action, task, args):
 
 def run(path, action, task=None, **args):
     project = Path.cwd().resolve()
+    previous = args.get("if_unchanged")
+    if args.get("fingerprint"):
+        require(action == "handoff", "Only handoff supports fingerprints")
+    if previous is not None:
+        require(action == "handoff" and re.fullmatch("[a-f0-9]{64}", previous),
+                "Expected a handoff fingerprint")
     require(not path.is_symlink() and not path.resolve().is_relative_to(CORE),
             "Use a dedicated local file outside the core")
     path = path.resolve()
@@ -141,7 +147,14 @@ def run(path, action, task=None, **args):
                 "SELECT snapshot FROM events WHERE task=? ORDER BY version", (task,))]
         if action == "handoff":
             s = latest(db, task)
-            return s | {"waiting": available(db, s), "coordinator": coordinator}
+            result = s | {"waiting": available(db, s), "coordinator": coordinator}
+            if previous is None and not args.get("fingerprint"):
+                return result
+            data = json.dumps([scope, result], sort_keys=True, separators=(",", ":")).encode()
+            digest = hashlib.sha256(data).hexdigest()
+            if previous == digest:
+                return {"task": task, "version": s["version"], "unchanged": True}
+            return result | {"fingerprint": digest}
         return change(db, coordinator, action, task, args)
 
 
@@ -154,6 +167,8 @@ if __name__ == "__main__":
                    "revision", "evidence", "next"):
         parser.add_argument("--" + option)
     parser.add_argument("--version", type=int)
+    parser.add_argument("--fingerprint", action="store_true")
+    parser.add_argument("--if-unchanged")
     parser.add_argument("--depends", action="append")
     try:
         # ASCII escapes keep the receipt printable even on legacy Windows pipes.

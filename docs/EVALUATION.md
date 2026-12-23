@@ -7,6 +7,8 @@ No se carga en tareas normales. Casos sintéticos, reproducibles y sin datos pri
 - audit: defectos reales sin falsos positivos ni ediciones.
 - missing-data: abstenerse de inventar datos cuando falta evidencia.
 
+Para comparar fuentes explícitas pequeñas con lectura directa, aplicar [EFFICIENCY](EFFICIENCY.md) en los casos de solo lectura.
+
 ## Ensayo controlado
 Desde el núcleo, preparar dos carpetas nuevas por caso, fuera de repositorios reales. Ejemplo:
 ```

@@ -28,6 +28,8 @@ python -X utf8 $tool $db history t1
 
 Los datos del ejemplo son ficticios. El programa no autentica actores ni comprueba el contenido de la evidencia. La base requiere usuarios cooperativos y almacenamiento protegido por el sistema. Las etiquetas pueden suplantarse. Un estado verified solo registra una comprobación técnica declarada. Nunca autoriza fusiones, publicación, modificación del núcleo o gastos.
 
+Si el receptor aún conserva la ficha completa, puede comprobar [si ha cambiado](EFFICIENCY.md) antes de pedirla de nuevo. En un chat nuevo entregar siempre el contexto necesario.
+
 ## Reglas de operación
 
 - El coordinador registra new y assign. Usar --depends por cada tarea previa ya existente. Solo se puede asignar tras verificarlas. Evitar dos escritores sobre el mismo artefacto. Revisar list antes de asignar y usar list --chat para consultar destino o último interlocutor.
