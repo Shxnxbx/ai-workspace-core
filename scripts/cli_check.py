@@ -17,7 +17,10 @@ def verify(events, expected):
         raise ValueError("Missing completion or unexpected command count")
     result = commands[0]
     shell = Path(os.environ.get("SystemRoot", "C:/Windows")) / "System32/WindowsPowerShell/v1.0/powershell.exe"
-    accepted = {COMMAND, f'"{shell}" -Command \'{COMMAND}\'', f'"{shell}" -Command "{COMMAND}"'}
+    # Some Windows JSONL renderers double the path separators inside the command.
+    accepted = {COMMAND}
+    for path in (str(shell), str(shell).replace("\\", "\\\\")):
+        accepted.update({f'"{path}" -Command \'{COMMAND}\'', f'"{path}" -Command "{COMMAND}"'})
     if (result["exit_code"] != 0 or result["status"] != "completed"
             or result["command"].casefold() not in {cmd.casefold() for cmd in accepted}
             or result["aggregated_output"].strip() != expected):

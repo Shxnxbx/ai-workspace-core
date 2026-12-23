@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 import tempfile
 import tomllib
@@ -14,6 +15,10 @@ class ReleaseTests(unittest.TestCase):
         event = dict(type="item.completed", item=command)
         end = dict(type="turn.completed")
         cli_check.verify([event, end], "heading")
+        shell = Path(os.environ.get("SystemRoot", "C:/Windows")) / "System32/WindowsPowerShell/v1.0/powershell.exe"
+        for path in (str(shell), str(shell).replace("\\", "\\\\")):
+            wrapped = f'"{path}" -Command \'{cli_check.COMMAND}\''
+            cli_check.verify([dict(event, item=command | dict(command=wrapped)), end], "heading")
         for bad in ([end], [event], [event, event, end]):
             with self.assertRaises(ValueError):
                 cli_check.verify(bad, "heading")
