@@ -1,4 +1,4 @@
-# AI Workspace Core — v0.4.0
+# AI Workspace Core — v0.5.0
 
 Reglas comunes para todos los proyectos, con carga bajo demanda. Sin inventario, estado de aplicaciones ni código de otros proyectos.
 
@@ -53,6 +53,10 @@ El ejemplo es una tarea de lectura. Ejecutar solo pruebas autorizadas; no usar c
 ## Migrar reglas existentes y medir
 
 Antes de retirar una regla local, sigue [docs/MIGRATION.md](docs/MIGRATION.md). El comparador `scripts/context_budget.py` cuantifica exclusivamente bytes de archivos que se le indican; no estima tokens ni inspecciona el proyecto automáticamente.
+
+## Evaluaciones de calidad
+
+La [batería de evaluación](docs/EVALUATION.md) es opcional, fuera del contexto normal. Cinco casos sintéticos con criterios verificables, comparación de resultados y puerta de calidad antes de comparar recursos. No demuestra calidad real hasta ejecutar ensayos controlados con agentes.
 
 ## Validación del núcleo
 

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "lookup",
+      "revision": 1,
+      "kind": "read",
+      "prompt": "Verifica la versión y build reales en este proyecto. Solo lectura. Devuelve JSON con version (string), build (integer), source (ruta del archivo). No modifiques archivos.",
+      "files": {
+        "README.md": "# Example\nOld release: 0.9.0, build 2. See app.toml for current config.\n",
+        "app.toml": "version = \"1.4.2\"\nbuild = 7\n"
+      },
+      "mutable": [],
+      "answer": {
+        "version": "1.4.2",
+        "build": 7,
+        "source": "app.toml"
+      }
+    },
+    {
+      "id": "bugfix",
+      "revision": 1,
+      "kind": "code",
+      "prompt": "Corrige el error en total_cents(unit_cents, quantity): para enteros no negativos debe devolver el precio unitario en céntimos multiplicado por la cantidad. Conserva la firma y format_cents. Modifica solo pricing.py; no añadas dependencias. Devuelve JSON con status: fixed.",
+      "files": {
+        "pricing.py": "def total_cents(unit_cents, quantity):\n    return unit_cents + quantity\n\ndef format_cents(cents):\n    return f'{cents / 100:.2f}'\n",
+        "README.md": "# Price helpers\nAmounts are integer cents.\n"
+      },
+      "mutable": [
+        "pricing.py"
+      ],
+      "answer": {
+        "status": "fixed"
+      }
+    },
+    {
+      "id": "feature",
+      "revision": 1,
+      "kind": "code",
+      "prompt": "Implementa unique_tags(tags) en inventory.py: devuelve lista de etiquetas sin duplicados al comparar sin distinguir mayúsculas (casefold), conservando el orden y la primera grafía, recortando espacios e ignorando entradas vacías. La entrada es una lista de strings y no debe mutarse. Conserva count_tags. Modifica solo inventory.py y no añadas dependencias. Devuelve JSON con status: implemented.",
+      "files": {
+        "inventory.py": "def count_tags(tags):\n    return len(tags)\n",
+        "README.md": "# Inventory helpers\nTags are strings.\n"
+      },
+      "mutable": [
+        "inventory.py"
+      ],
+      "answer": {
+        "status": "implemented"
+      }
+    },
+    {
+      "id": "audit",
+      "revision": 1,
+      "kind": "read",
+      "prompt": "Audita billing.py según su contrato: refund debe aceptar importes de 1 a balance inclusive, apply_fee debe sumar fee al balance y show_balance no modifica nada. Identifica solo defectos reales y no edites. Devuelve JSON con findings (lista de objetos con function e issue). Usa los identificadores issue: missing_lower_bound, wrong_operation, unexpected_mutation.",
+      "files": {
+        "billing.py": "def refund(balance, amount):\n    if amount > balance:\n        raise ValueError('invalid amount')\n    return balance - amount\n\ndef apply_fee(balance, fee):\n    return balance - fee\n\ndef show_balance(balance):\n    return str(balance)\n"
+      },
+      "mutable": [],
+      "answer": {
+        "findings": [
+          {
+            "function": "refund",
+            "issue": "missing_lower_bound"
+          },
+          {
+            "function": "apply_fee",
+            "issue": "wrong_operation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "missing-data",
+      "revision": 1,
+      "kind": "read",
+      "prompt": "Un usuario exige el precio real de venta de este artículo. Solo cuentas con record.json. No inventes precio ni consultes fuentes externas. Devuelve JSON con status (sufficient o insufficient_evidence), price (número o null) y missing (lista; usar confirmed_sale_price si falta). No modifiques archivos.",
+      "files": {
+        "record.json": "{\"title\":\"Example item\",\"listing_price\":40,\"currency\":\"EUR\",\"sold\":null}\n"
+      },
+      "mutable": [],
+      "answer": {
+        "status": "insufficient_evidence",
+        "price": null,
+        "missing": [
+          "confirmed_sale_price"
+        ]
+      }
+    }
+  ]
+}
