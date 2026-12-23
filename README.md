@@ -1,4 +1,4 @@
-# AI Workspace Core — v0.7.0
+# AI Workspace Core — v0.8.0
 
 Reglas comunes para todos los proyectos, con carga bajo demanda. Sin inventario, estado de aplicaciones ni código de otros proyectos.
 
@@ -61,6 +61,10 @@ La guía [TOOL_SELECTION](docs/TOOL_SELECTION.md) define la selección por fuent
 ## Recuperación de fallos y arquitectura de agentes
 
 [FAILURE_RECOVERY](docs/FAILURE_RECOVERY.md) define cómo evitar bucles, duplicación de escrituras y falsos éxitos. `scripts/failure_recovery.py` recomienda un siguiente paso a partir de evidencia explícita; no ejecuta acciones. [AGENTS_ARCHITECTURE](docs/AGENTS_ARCHITECTURE.md) describe perfiles reutilizables y contratos de colaboración, sin activar agentes ni delegar automáticamente.
+
+## Verificador reutilizable
+
+El [perfil Codex](agents/verifier.toml) y la [skill](skills/verifier/SKILL.md) comparten exactamente las instrucciones de revisión. Cargar solo cuando la revisión independiente aporte valor. [Configuración y uso](docs/VERIFIER.md).
 
 ## Evaluaciones de calidad
 
