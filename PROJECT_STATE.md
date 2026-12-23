@@ -1,7 +1,8 @@
 # Estado del núcleo
 
-- Versión propuesta: 0.5.0.
+- Versión propuesta: 0.7.0.
 - Prioridad absoluta: calidad antes que tokens.
-- Añade cinco casos sintéticos y evaluación reproducible con puerta de calidad; la guía global permanece intacta.
-- Siguiente: ejecutar A/B real de Codex con mismo modelo, esfuerzo y permisos, comparar calidad primero y tokens después. Replicar con tareas reales autorizadas.
-- Limitación: los tests locales validan el evaluador y controles de referencia; no se han ejecutado ensayos de modelo ni demostrado ahorro real de tokens.
+- Añade recuperación de fallos basada en evidencia, límites de reintento y diseño de agentes especializados bajo demanda.
+- No crea GPTs, agentes desplegados ni automatizaciones. El planificador no ejecuta acciones ni detecta errores por sí solo.
+- Siguiente: validar instalación PC, ejecutar A/B de calidad/uso y medir cuándo compensa una revisión independiente.
+- Limitación: pruebas sintéticas del planificador, no garantía de recuperación en servicios reales ni ahorro demostrado.

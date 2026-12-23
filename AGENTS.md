@@ -13,4 +13,6 @@
 - Investigación: playbooks/research.md.
 - Retomar/cerrar tarea compleja: docs/CONTINUITY.md.
 - Ingeniería transversal: docs/ENGINEERING.md.
+- Dudas sobre herramienta/fuente: docs/TOOL_SELECTION.md.
+- Fallo persistente o resultado incierto: docs/FAILURE_RECOVERY.md.
 Solo combina módulos si el riesgo lo justifica. Si falta acceso, dilo y aplica reglas locales.
