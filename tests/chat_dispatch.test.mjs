@@ -89,6 +89,21 @@ test("uncertain send stops and does not retry", async () => {
   assert.equal(calls, 1)
 })
 
+test("deadline expiring during begin prevents sending", async t => {
+  const {args, state, log} = setup()
+  let now = 0
+  t.mock.method(Date, "now", () => now)
+  const relay = args.relay
+  args.relay = async (op, data) => {
+    const result = await relay(op, data)
+    if (op === "begin") now = 200
+    return result
+  }
+  await assert.rejects(coordinate({...args, timeoutMs:100}), /Stopped before send/)
+  assert.equal(state.pending, "uncertain")
+  assert.ok(!log.some(item => item.startsWith("send:")))
+})
+
 test("ignores another turn and stops on malformed output", async () => {
   for (const wrong of [true,false]) {
     const {args, log} = setup()

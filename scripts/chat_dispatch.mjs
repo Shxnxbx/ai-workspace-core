@@ -38,7 +38,7 @@ export async function coordinate({relay, read, send, sleep, workspace, worker, r
     ].join("\n")
     check(Date.now() < until, "Deadline before send")
     const ready = await relay("begin", {version, destination, ticket: job.ticket})
-    check(ready.started === true, "Stopped before send")
+    check(ready.started === true && Date.now() < until, "Stopped before send")
     const ack = await send(destination, prompt)
     check(ack.threadId === destination && ack.turnId && ack.turnId !== before.turns[0]?.id,
           "Uncertain send, reconcile manually")
