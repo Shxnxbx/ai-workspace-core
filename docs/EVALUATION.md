@@ -1,5 +1,7 @@
 # Batería de calidad y rendimiento
 
+Para una entrega ejecutable completa usa el [ensayo de activación adaptativa](ADAPTIVE.md). Distingue calidad inicial, final y coste de llegar a la entrega.
+
 Para entregas que requieran corrección, desarrollo, revisión y continuidad entre sesiones, consulta [calidad y autonomía](AUTONOMY.md).
 
 Para series nuevas usa la [ejecución directa como referencia](DIRECT.md). Compara contra el mismo trabajo y separa el efecto de la agrupación del efecto de seleccionar herramientas.

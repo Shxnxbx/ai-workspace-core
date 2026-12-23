@@ -1,8 +1,12 @@
 # Estado del núcleo
 
-## 0.19.0 en revisión
+## 0.20.0 en revisión
 
-- Base 846f2eb. Continuidad y evaluación de autonomía, lectura JSONL corregida y agregación de sesiones. Ver docs/AUTONOMY.md. Pendiente de decisión humana.
+- Base 7776288. Selección de intervención según evidencia, comparación de entregas completas y medición de retrabajo. Ver docs/ADAPTIVE.md. Pendiente de decisión humana.
+
+## 0.19.0
+
+- Integrada mediante PR #19. Continuidad y evaluación de autonomía, lectura JSONL corregida y agregación de sesiones. Ver docs/AUTONOMY.md.
 
 ## 0.18.0
 

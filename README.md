@@ -1,4 +1,6 @@
-# AI Workspace Core — v0.19.0
+# AI Workspace Core — v0.20.0
+
+[Activación adaptativa](docs/ADAPTIVE.md). Vía directa por defecto y evaluación de proyectos completos frente a la misma entrega sin módulos adicionales.
 
 [Calidad y autonomía en varias sesiones](docs/AUTONOMY.md). Continuidad opcional, comprobación de regresiones y consumo por entrega frente a ejecución directa.
 
