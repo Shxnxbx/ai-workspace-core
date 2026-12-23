@@ -1,6 +1,6 @@
-# Propuesta 0.11.0
+# Versión 0.11.0
 
-Base 0.10.0. Pendiente de decisión humana. La guía global conserva las reglas existentes. Esta propuesta añade herramientas opcionales sin telemetría automática ni instalación de dependencias.
+Integrada mediante la PR #11. La guía global conserva las reglas existentes. Esta versión añade herramientas opcionales sin telemetría automática ni instalación de dependencias.
 
 ## Especialistas
 

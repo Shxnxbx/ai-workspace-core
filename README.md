@@ -1,6 +1,8 @@
-# AI Workspace Core — v0.11.0
+# AI Workspace Core — v0.12.0
 
-[Propuesta de especialistas, CLI independiente y medición por árbol](docs/RELEASE_011.md). Pendiente de aprobación humana.
+La [coordinación entre chats](docs/MULTICHAT.md) registra delegación, traspasos y seguimiento por proyecto. Uso opcional y local.
+
+[Especialistas, CLI independiente y medición por árbol](docs/RELEASE_011.md).
 
 Reglas comunes para todos los proyectos, con carga bajo demanda. Sin inventario, estado de aplicaciones ni código de otros proyectos.
 
