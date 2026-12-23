@@ -1,8 +1,12 @@
 # Estado del núcleo
 
-## 0.17.0 en revisión
+## 0.18.0 en revisión
 
-- Base bc7bfd7. Guía reducida, selección de contexto, traspaso verificado y comparación por tarea en docs/FOCUS.md. Pendiente de decisión humana.
+- Base 5849321. Evaluación frente a ejecución directa con carga equivalente y control agrupado. Ver docs/DIRECT.md. Pendiente de decisión humana.
+
+## 0.17.0
+
+- Integrada mediante PR #17. Guía reducida, selección de contexto, traspaso verificado y comparación por tarea en docs/FOCUS.md.
 
 ## 0.16.0
 
