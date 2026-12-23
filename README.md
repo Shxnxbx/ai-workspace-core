@@ -1,4 +1,4 @@
-# AI Workspace Core — v0.5.0
+# AI Workspace Core — v0.6.0
 
 Reglas comunes para todos los proyectos, con carga bajo demanda. Sin inventario, estado de aplicaciones ni código de otros proyectos.
 
@@ -53,6 +53,10 @@ El ejemplo es una tarea de lectura. Ejecutar solo pruebas autorizadas; no usar c
 ## Migrar reglas existentes y medir
 
 Antes de retirar una regla local, sigue [docs/MIGRATION.md](docs/MIGRATION.md). El comparador `scripts/context_budget.py` cuantifica exclusivamente bytes de archivos que se le indican; no estima tokens ni inspecciona el proyecto automáticamente.
+
+## Selección de herramientas
+
+La guía [TOOL_SELECTION](docs/TOOL_SELECTION.md) define la selección por fuente de verdad, disponibilidad, permisos, coste y verificación. `scripts/select_tools.py` es un planificador determinista opcional: recibe una intención y un inventario explícito, devuelve la ruta recomendada y alternativas; no descubre ni llama servicios. No cargarlo para una tarea evidente.
 
 ## Evaluaciones de calidad
 

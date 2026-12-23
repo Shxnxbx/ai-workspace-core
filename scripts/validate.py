@@ -12,6 +12,7 @@ REQUIRED = (
     "scripts/token_usage.py", "tests/test_token_usage.py",
     "evals/cases.json", "evals/check_code.py", "scripts/evaluate.py",
     "tests/test_evaluate.py", "docs/EVALUATION.md",
+    "docs/TOOL_SELECTION.md", "scripts/select_tools.py", "tests/test_tool_selection.py",
 )
 
 def validate():
