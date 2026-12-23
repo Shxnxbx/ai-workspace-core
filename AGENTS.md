@@ -1,5 +1,6 @@
 # Core universal v0.4.0
 
+- Prioridad absoluta: calidad antes que tokens. Busca mejores resultados; ahorra solo contexto y trabajo innecesarios. Si más contexto, pruebas o razonamiento mejoran el resultado, utilízalos. Nunca sacrifiques precisión, seguridad ni requisitos por ahorrar.
 - Consulta simple, inequívoca y de bajo riesgo: ve directo a la fuente exacta; sin plan, módulos ni revisión amplia. No omitas reglas locales aplicables ni verificaciones necesarias.
 - Tarea compleja: identifica ámbito, rama, HEAD y reglas locales; carga solo el procedimiento necesario. No otros proyectos. Reutiliza el núcleo ya leído en la sesión.
 - Busca símbolos/diff/rangos; amplía solo por incertidumbre o riesgo. Cambios pequeños, coherentes y reversibles; no inventes hechos, métricas ni pruebas.

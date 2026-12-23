@@ -2,6 +2,8 @@
 
 Reglas comunes para todos los proyectos, con carga bajo demanda. Sin inventario, estado de aplicaciones ni código de otros proyectos.
 
+**Principio rector: primero mejorar la calidad del resultado; después optimizar recursos. Una optimización que reduce tokens pero empeora los resultados no es una optimización.** El contexto que evita errores, mejora evidencia o aporta precisión es inversión útil. El presupuesto de tamaño no es un límite al razonamiento ni a la investigación necesarios.
+
 ## Cómo funciona
 
 - [AGENTS.md](AGENTS.md): reglas breves y selección por tipo de tarea; se leen siempre.

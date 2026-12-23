@@ -19,6 +19,11 @@ def validate():
         errors.append("The core must not contain a centralized project registry.")
     if (ROOT / "AGENTS.md").is_file() and (ROOT / "AGENTS.md").stat().st_size > 2048:
         errors.append("Global guidance exceeds the 2 KiB budget.")
+    guide = ROOT / "AGENTS.md"
+    if guide.is_file():
+        first_rule = next((line for line in guide.read_text(encoding="utf-8").splitlines() if line.startswith("- ")), "")
+        if not first_rule.startswith("- Prioridad absoluta: calidad antes que tokens."):
+            errors.append("Quality-first principle must remain the first global rule.")
     return errors
 
 if __name__ == "__main__":
