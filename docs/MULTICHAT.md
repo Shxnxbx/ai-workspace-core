@@ -8,6 +8,8 @@ Mantener una conversación principal por objetivo. Resolver directamente consult
 
 ## Almacenamiento
 
+Para ciclos directos autorizados sin registro externo sigue [coordinación entre pares](PEER_CYCLE.md). El almacenamiento descrito a continuación corresponde al modo con registro.
+
 Python 3.11+ con SQLite. Desde la raíz estable del proyecto de trabajo, indicar el script del núcleo y un archivo nuevo de confianza en una carpeta privada local fuera de repositorios y carpetas sincronizadas. Todos los contextos deben usar ese mismo directorio de trabajo y archivo. No usar ubicaciones de red. El programa comprueba la huella de la ruta del directorio actual. Un cambio de ruta requiere revisar la correspondencia antes de continuar. No hay un índice global. Guardar solo la evidencia mínima, preferentemente referencias saneadas. El historial conserva versiones antiguas. No usar secretos en argumentos, que también pueden permanecer en el historial del terminal.
 
 ## Flujo mínimo en PowerShell
