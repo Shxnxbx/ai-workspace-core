@@ -17,6 +17,7 @@ REQUIRED = (
     "scripts/failure_recovery.py", "tests/test_failure_recovery.py",
     "skills/verifier/SKILL.md", "agents/verifier.toml", "docs/VERIFIER.md",
     "scripts/install_agent.py", "tests/test_verifier.py",
+    "docs/ORCHESTRATION.md", "docs/DESKTOP_SETUP.md",
 )
 
 def validate():
