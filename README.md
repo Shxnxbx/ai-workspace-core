@@ -1,4 +1,6 @@
-# AI Workspace Core — v0.10.0
+# AI Workspace Core — v0.11.0
+
+[Propuesta de especialistas, CLI independiente y medición por árbol](docs/RELEASE_011.md). Pendiente de aprobación humana.
 
 Reglas comunes para todos los proyectos, con carga bajo demanda. Sin inventario, estado de aplicaciones ni código de otros proyectos.
 
