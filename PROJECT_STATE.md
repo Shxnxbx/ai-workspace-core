@@ -1,8 +1,12 @@
 # Estado del núcleo
 
-## 0.20.0 en revisión
+## 0.21.0 en revisión
 
-- Base 7776288. Selección de intervención según evidencia, comparación de entregas completas y medición de retrabajo. Ver docs/ADAPTIVE.md. Pendiente de decisión humana.
+- Base 6791dae. Ciclo opcional entre tres conversaciones persistentes. Se contrastó el transporte con un ciclo real anterior. Falta un ciclo nuevo con el formato estructurado. Ver docs/PEER_CYCLE.md. Pendiente de decisión humana.
+
+## 0.20.0
+
+- Integrada mediante PR #20. Selección de intervención según evidencia, comparación de entregas completas y medición de retrabajo. Ver docs/ADAPTIVE.md.
 
 ## 0.19.0
 

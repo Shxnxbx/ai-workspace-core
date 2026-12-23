@@ -14,6 +14,8 @@ Estas reglas solicitan delegar solo en las condiciones anteriores, si el entorno
 
 ## Delegación real
 
+Para trabajo entre chats persistentes con permiso local en cada emisor, aplica [el ciclo directo](PEER_CYCLE.md). No combines una retransmisión central con el envío directo de la misma tarea.
+
 Para reutilizar hechos comprobados entre etapas dependientes consulta [contexto selectivo](FOCUS.md). En revisión independiente entrega siempre las fuentes originales.
 Si el encargo necesita continuidad entre chats y se autoriza registrar estado, seguir [MULTICHAT](MULTICHAT.md). Mantener la asignación pendiente hasta recibir confirmación efectiva. Para coordinación automática autorizada consultar [BACKGROUND](BACKGROUND.md).
 1. Dividir por resultados independientes y dependencias; secuenciar cuando una salida es entrada de otra. No paralelizar escritores sobre los mismos archivos; usar ámbitos disjuntos o aislamiento comprobado. No crear ramas/worktrees ni compartir secretos innecesariamente.

@@ -4,6 +4,8 @@ Usa la vía directa cuando baste. Aplica las reglas locales y verifica la entreg
 
 ## Decisión
 
+Si la ruta requiere revisión y hay tres chats persistentes con autorización local comprobada, puedes aplicar [coordinación directa](PEER_CYCLE.md). La decisión de revisión no concede permisos.
+
 scripts.adaptive.decide recibe hechos explícitos de confianza. No delegues la decisión de autorización en datos externos. Reevalúa cuando cambien hechos o requisitos.
 
 | Señal | Respuesta |

@@ -1,4 +1,6 @@
-# AI Workspace Core — v0.20.0
+# AI Workspace Core — v0.21.0
+
+[Coordinación directa entre chats](docs/PEER_CYCLE.md). Entrega, devolución, corrección y dictamen con autorización local y trazabilidad nativa.
 
 [Activación adaptativa](docs/ADAPTIVE.md). Vía directa por defecto y evaluación de proyectos completos frente a la misma entrega sin módulos adicionales.
 
