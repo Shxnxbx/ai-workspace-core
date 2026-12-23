@@ -64,6 +64,13 @@ export function prepareNative(request, local, destination) {
   const centralReturn = plan.threadId === route.central &&
     destination.turns[0]?.id === request.centralTurn &&
     id(request.centralTurn) && destination.turns[0].status === "inProgress"
+  if (centralReturn) {
+    const origin = unique(destination.turns[0].items, outgoing)
+    checkInitiation(destination.turns[0], origin)
+    check(origin.status === "completed" && origin.arguments.threadId === route.worker &&
+      origin.arguments.prompt === JSON.stringify(history[0]))
+    check(!destination.turns[0].items.some(incoming))
+  }
   check(destination.thread.status.type === "idle" || centralReturn)
   const current = local.turns[0]
   check(id(current.id) && current.status === "inProgress" && !current.items.some(outgoing))
@@ -99,6 +106,10 @@ function unique(items, predicate) {
   check(found.length === 1)
   return found[0]
 }
+function checkInitiation(turn, sent) {
+  const user = unique(turn.items, x => x.type === "userMessage")
+  check(turn.items.indexOf(user) < turn.items.indexOf(sent))
+}
 
 // Audit completed turns only. No sending authority is derived from a historical record.
 // Each step is an operator-labelled edge with the complete original and receiving turns.
@@ -119,11 +130,11 @@ export function auditNative(route, steps) {
     const a = source.turn, b = target.turn
     if (!initial) {
       initial = a.id
-      unique(a.items, x => x.type === "userMessage")
     } else {
       check(a.id === last.turn.id && JSON.stringify(a.items) === JSON.stringify(last.turn.items))
     }
     const sent = unique(a.items, outgoing)
+    if (!last) checkInitiation(a, sent)
     const received = unique(b.items, incoming)
     check(sent.status === "completed" && sent.arguments.threadId === step.to)
     check((sent.arguments.hostId ?? "local") === "local")
@@ -145,7 +156,7 @@ export function auditNative(route, steps) {
     if (route.contract !== undefined) {
       check(valid(route.contract))
       const packet = JSON.parse(text)
-      check(packet.action === action)
+      check(JSON.stringify(packet) === text && packet.action === action)
       state = advance(route, state, packet)
     } else state = step
     receipts.push({action, from: step.from, to: step.to, call: sent.id,

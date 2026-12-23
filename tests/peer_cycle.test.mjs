@@ -51,6 +51,39 @@ test("structured correction returns to active central turn",()=>{
   assert.throws(()=>planPeer(request(route.central,"assign",route.worker,history)))
 })
 
+test("every hop passes preflight only against matching history and local grant",()=>{
+  const {steps,history}=fixture()
+  for (const [i,{source,target,action}] of steps.entries()) {
+    const req=request(source.thread.id,action,target.thread.id,history.slice(0,i))
+    const current={...source.turn,status:"inProgress",items:source.turn.items.slice(0,1)}
+    const turns=[current]
+    if(i) {
+      turns.push(...steps.slice(0,i).filter(s=>s.source.thread.id===source.thread.id)
+        .map(s=>s.source.turn).reverse())
+      turns.push({id:id(9),status:"completed",items:[user]})
+    }
+    const local={thread:source.thread,turns}
+    const dest={thread:{...target.thread},turns:[]}
+    if(target.thread.id===route.central) {
+      dest.thread.status={type:"active"}
+      dest.turns=[{...target.turn,status:"inProgress",items:target.turn.items.slice(0,2)}]
+    }
+    assert.deepEqual(prepareNative(req,local,dest),planPeer(req))
+    if(i===4) {
+      dest.turns[0].items.push(user)
+      assert.throws(()=>prepareNative(req,local,dest))
+      dest.turns[0].items.pop()
+      dest.turns[0].items.pop()
+      assert.throws(()=>prepareNative(req,local,dest))
+    }
+    if(i===3) {
+      const stale=structuredClone(req)
+      stale.history[1].revision++
+      assert.throws(()=>prepareNative(stale,local,dest))
+    }
+  }
+})
+
 test("grant cannot confer another route or outlive the cycle",()=>{
   const req=request(route.central,"assign",route.worker)
   for(const delta of [{active:false},{sender:route.worker},{action:"submit"},{destination:id(99)},
@@ -69,7 +102,8 @@ test("transport rejects drift, human intervention, truncation and duplicate call
     s=>s[0].source.turn.items[1].status="failed",s=>s[1].target.turn.status="inProgress",
     s=>s[1].target.turn.items.push(s[1].target.turn.items[1]),
     s=>s[1].target.turn.items.reverse(),s=>s[1].target.turn.id=s[0].target.turn.id,
-    s=>s[2].action="verify",s=>s.pop()]){
+    s=>s[0].source.turn.items.push(s[0].source.turn.items.shift()),
+    s=>s[0].source.turn.items.push(user),s=>s[2].action="verify",s=>s.pop()]){
     const {steps}=fixture()
     mutate(steps)
     assert.throws(()=>auditNative(route,steps))
