@@ -27,6 +27,9 @@ Cada resultado debe incluir revisión/unidad examinada, hallazgos prioritarios, 
 - Un requisito incumplido rechaza la aceptación; evidencia material insuficiente implica no verificable. No compensar con mayoría, velocidad o ahorro de tokens. Aprobación técnica no otorga permisos de merge, publicación, despliegue o gasto.
 - Cerrar con resultado, evidencia, límites y paso siguiente. Para trabajos complejos, guardar solo handoff autorizado en el proyecto o PR (CONTINUITY.md), jamás un inventario de proyectos en el núcleo.
 
+## Aprendizaje
+Si el cierre revela una deficiencia del método, herramienta, coordinación o agente reutilizable, aplica SELF_IMPROVEMENT.md. No convertir errores locales en reglas universales ni autoaprobar cambios.
+
 ## Validación antes de ampliar
 Usar los ensayos de EVALUATION.md más pruebas de realidad: consulta trivial sin delegación; revisión independiente de un resultado defectuoso; cambio de revisión después de una verificación; agente ausente; conflicto entre hallazgos. Comparar misma tarea con y sin delegación, incluyendo todas las llamadas si hay métricas agregadas; si no las hay declarar medición incompleta. Medir requisitos cumplidos, errores detectados/falsos positivos, retrabajo, tiempo y uso disponible. No declarar superioridad hasta observarla. Incorporar nuevos perfiles por valor demostrado, no por cantidad.
 

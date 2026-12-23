@@ -1,4 +1,4 @@
-# AI Workspace Core — v0.9.0
+# AI Workspace Core — v0.10.0
 
 Reglas comunes para todos los proyectos, con carga bajo demanda. Sin inventario, estado de aplicaciones ni código de otros proyectos.
 
@@ -69,6 +69,10 @@ El [perfil Codex](agents/verifier.toml) y la [skill](skills/verifier/SKILL.md) c
 ## Orquestación y primera puesta en marcha
 
 [ORCHESTRATION](docs/ORCHESTRATION.md) define cuándo el agente principal pasa a coordinar, cómo delegar y cómo cerrar sin falsos éxitos. No instala un segundo coordinador ni requiere especialistas en consultas triviales. [DESKTOP_SETUP](docs/DESKTOP_SETUP.md) permite retomar la configuración desde cualquier dispositivo, sin depender de un chat previo.
+
+## Mejora continua
+
+[SELF_IMPROVEMENT](docs/SELF_IMPROVEMENT.md) convierte fallos y oportunidades comprobables en propuestas, pruebas y revisión sin autoaprobar cambios. `scripts/review_improvement.py` verifica la consistencia de un expediente, no la autenticidad de sus evidencias ni la autorización.
 
 ## Evaluaciones de calidad
 

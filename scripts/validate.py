@@ -18,6 +18,7 @@ REQUIRED = (
     "skills/verifier/SKILL.md", "agents/verifier.toml", "docs/VERIFIER.md",
     "scripts/install_agent.py", "tests/test_verifier.py",
     "docs/ORCHESTRATION.md", "docs/DESKTOP_SETUP.md",
+    "docs/SELF_IMPROVEMENT.md", "scripts/review_improvement.py", "tests/test_self_improvement.py",
 )
 
 def validate():

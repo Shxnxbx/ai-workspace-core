@@ -1,4 +1,4 @@
-# Core universal v0.9.0
+# Core universal v0.10.0
 
 - Prioridad absoluta: calidad antes que tokens. Busca mejores resultados; ahorra solo contexto y trabajo innecesarios. Si más contexto, pruebas o razonamiento mejoran el resultado, utilízalos. Nunca sacrifiques precisión, seguridad ni requisitos por ahorrar.
 - Consulta simple, inequívoca y de bajo riesgo: ve directo a la fuente exacta; sin plan, módulos ni revisión amplia. No omitas reglas locales aplicables ni verificaciones necesarias.
@@ -16,4 +16,5 @@
 - Dudas sobre herramienta/fuente: docs/TOOL_SELECTION.md.
 - Fallo persistente o resultado incierto: docs/FAILURE_RECOVERY.md.
 - Coordinación: si la tarea compleja se beneficia de especialistas independientes, aplica docs/ORCHESTRATION.md y delega según sus condiciones y permisos; no delegues por rutina.
+- Deficiencia material del sistema: docs/SELF_IMPROVEMENT.md. Propón mejoras con evidencia; no cambies reglas centrales sin aprobación expresa.
 Solo combina módulos si el riesgo lo justifica. Si falta acceso, dilo y aplica reglas locales.
