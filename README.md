@@ -1,4 +1,6 @@
-# AI Workspace Core — v0.16.0
+# AI Workspace Core — v0.17.0
+
+[Contexto selectivo y medición por tarea](docs/FOCUS.md). Extractos con revisión y reutilización de evidencia verificada.
 
 [Salida estructurada](docs/OUTPUT.md). Reconstrucción local opcional de claves repetidas en registros de esquema fijo.
 

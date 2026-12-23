@@ -1,8 +1,12 @@
 # Estado del núcleo
 
-## 0.16.0 en revisión
+## 0.17.0 en revisión
 
-- Base 0cc0013. Transporte opcional de filas con validación y reconstrucción local. Ver docs/OUTPUT.md. Pendiente de decisión humana.
+- Base bc7bfd7. Guía reducida, selección de contexto, traspaso verificado y comparación por tarea en docs/FOCUS.md. Pendiente de decisión humana.
+
+## 0.16.0
+
+- Integrada mediante PR #16. Transporte opcional de filas con validación y reconstrucción local. Ver docs/OUTPUT.md.
 
 ## 0.15.0
 
