@@ -37,9 +37,8 @@ def report(case, target, variant, fingerprint, answer, usage, seconds, commands,
 
 def trace_result(raw, *, tool_free=False):
     usage = token_usage.parse_data(raw)
-    encoding = "utf-16" if raw.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8-sig"
     events = [json.loads(line, object_pairs_hook=quality_usage.unique)
-              for line in raw.decode(encoding).splitlines() if line.strip()]
+              for line in token_usage.records(raw)]
     if ([e["type"] for e in events if e["type"] in ("thread.started", "turn.started", "turn.completed")]
             != ["thread.started", "turn.started", "turn.completed"] or
             events[0]["type"] != "thread.started" or not events[0].get("thread_id")):

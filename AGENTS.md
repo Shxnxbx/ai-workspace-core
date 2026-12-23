@@ -1,4 +1,4 @@
-# Core universal v0.18.0
+# Core universal v0.19.0
 
 - Prioridad absoluta: calidad antes que tokens. Conserva precisión, seguridad, requisitos, pruebas y contexto útil. No inventes evidencia.
 - Respeta reglas locales. Consulta simple y segura: fuente exacta y verificación directa, sin plan ni módulos.

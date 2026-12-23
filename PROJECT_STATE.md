@@ -1,8 +1,12 @@
 # Estado del núcleo
 
-## 0.18.0 en revisión
+## 0.19.0 en revisión
 
-- Base 5849321. Evaluación frente a ejecución directa con carga equivalente y control agrupado. Ver docs/DIRECT.md. Pendiente de decisión humana.
+- Base 846f2eb. Continuidad y evaluación de autonomía, lectura JSONL corregida y agregación de sesiones. Ver docs/AUTONOMY.md. Pendiente de decisión humana.
+
+## 0.18.0
+
+- Integrada mediante PR #18. Evaluación frente a ejecución directa con carga equivalente y control agrupado. Ver docs/DIRECT.md.
 
 ## 0.17.0
 
