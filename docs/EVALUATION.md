@@ -1,5 +1,7 @@
 # Batería de calidad y rendimiento
 
+Para entregas que requieran corrección, desarrollo, revisión y continuidad entre sesiones, consulta [calidad y autonomía](AUTONOMY.md).
+
 Para series nuevas usa la [ejecución directa como referencia](DIRECT.md). Compara contra el mismo trabajo y separa el efecto de la agrupación del efecto de seleccionar herramientas.
 
 Para medir calidad, tiempo y consumo agregado de tareas sobre el propio núcleo, consulta [contexto selectivo](FOCUS.md).

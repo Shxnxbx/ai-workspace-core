@@ -1,5 +1,7 @@
 # Continuidad: iniciar, trabajar, cerrar
 
+Si una entrega atraviesa varias sesiones, puedes comprobar la revisión y el artefacto con [continuidad verificada](AUTONOMY.md). Evita traspasos innecesarios.
+
 ## Inicio
 1. Identificar el proyecto objetivo por solicitud del usuario o entorno de trabajo. Si hay ambigüedad, confirmar antes de trabajar; no depender de inventarios centrales.
 2. Obtener rama objetivo y HEAD mediante Git/GitHub. Consultar AGENTS.md local (incluidos los que apliquen a subdirectorios), PROJECT_STATE.md si existe y archivos afectados.

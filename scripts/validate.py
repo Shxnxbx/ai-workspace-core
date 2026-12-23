@@ -3,6 +3,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = (
+    "docs/AUTONOMY.md", "scripts/autonomy.py", "scripts/continuation.py", "tests/test_autonomy.py",
     "docs/DIRECT.md", "scripts/direct_trial.py", "tests/test_direct_trial.py",
     "docs/FOCUS.md", "scripts/focus.py", "scripts/focus_trial.py", "tests/test_focus.py",
     "docs/OUTPUT.md", "scripts/row_output.py", "scripts/output_trial.py", "tests/test_output.py",

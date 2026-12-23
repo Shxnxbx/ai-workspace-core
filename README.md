@@ -1,4 +1,6 @@
-# AI Workspace Core — v0.18.0
+# AI Workspace Core — v0.19.0
+
+[Calidad y autonomía en varias sesiones](docs/AUTONOMY.md). Continuidad opcional, comprobación de regresiones y consumo por entrega frente a ejecución directa.
 
 [Comparación con ejecución directa](docs/DIRECT.md). Series por proyecto con control de agrupación, calidad, reintentos, tiempo y consumo.
 
