@@ -1,4 +1,6 @@
-# AI Workspace Core — v0.12.0
+# AI Workspace Core — v0.13.0
+
+[Coordinación automática acotada y seguimiento local](docs/BACKGROUND.md). Requiere autorización explícita por tarea y destinos. Desactivada por defecto.
 
 La [coordinación entre chats](docs/MULTICHAT.md) registra delegación, traspasos y seguimiento por proyecto. Uso opcional y local.
 

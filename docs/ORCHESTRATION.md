@@ -13,7 +13,7 @@ El interlocutor principal es el coordinador cuando la tarea lo requiere. No lanz
 Estas reglas solicitan delegar solo en las condiciones anteriores, si el entorno lo admite y está autorizado. No fijar un modelo universal ni máximo de tokens; elegir profundidad por incertidumbre, dificultad y riesgo. Si un agente no está disponible, usar herramientas verificables, declarar la limitación y pedir autorización/evidencia adicional cuando sea necesaria. No afirmar revisión independiente si no ocurrió.
 
 ## Delegación real
-Si el encargo necesita continuidad entre chats y se autoriza registrar estado, seguir [MULTICHAT](MULTICHAT.md). Mantener la asignación pendiente hasta recibir confirmación efectiva.
+Si el encargo necesita continuidad entre chats y se autoriza registrar estado, seguir [MULTICHAT](MULTICHAT.md). Mantener la asignación pendiente hasta recibir confirmación efectiva. Para coordinación automática autorizada consultar [BACKGROUND](BACKGROUND.md).
 1. Dividir por resultados independientes y dependencias; secuenciar cuando una salida es entrada de otra. No paralelizar escritores sobre los mismos archivos; usar ámbitos disjuntos o aislamiento comprobado. No crear ramas/worktrees ni compartir secretos innecesariamente.
 2. Enviar a cada especialista un encargo: objetivo, criterios materiales, límites, artefactos/revisión o fuentes exactas, permisos ya concedidos, dependencias y formato de salida. No volcar toda la conversación o repositorio por rutina. Dar acceso al contexto adicional que pueda mejorar la evidencia dentro del alcance.
 Si el resultado se evalúa automáticamente, transmitir el contrato literal, incluidas las claves permitidas y si se admiten campos extra. Separar la evidencia de la respuesta de formato estricto.
