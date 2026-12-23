@@ -61,6 +61,16 @@ La comparación exige informes de las dos variantes, mismo caso, revisión, huel
 
 ## Evidencia y reversión
 
-Dos tandas locales con CLI 0.180.0 sobre tres casos generaron seis pares. En cada par se mantuvieron las opciones y se invirtió el orden en la segunda tanda. Ambas variantes usaron la guía instalada 0.13.0 para aislar el efecto de preparar las fuentes. Se comparó lectura convencional frente al mismo encargo con el paquete adjunto. Todos los pares devolvieron respuestas idénticas y pasaron los controles. Cada lectura convencional requirió una ejecución de comando frente a cero con el paquete. Entrada más salida de 179130 a 89604 tokens. La caché varió considerablemente. La entrada sin caché pasó de 12971 a 12851 en la primera tanda y de 28841 a 12857 en la segunda. No extrapolar a edición, conversaciones largas ni facturación. Los casos de código conservaron el flujo habitual y se comprobaron por regresión.
+Tras dos tandas exploratorias se repitieron los tres pares con el evaluador endurecido. Solo se informa de esta última tanda, con modelo fijado, esfuerzo medio, CLI 0.180.0 y guía instalada 0.13.0 para aislar el efecto de preparar las fuentes. Se alternó el orden de las variantes entre casos. Cada par devolvió respuestas idénticas y pasó los controles. La lectura convencional requirió un comando por caso frente a cero con el paquete.
+
+| Métrica en tres casos | Lectura convencional | Fuentes adjuntas |
+|---|---:|---:|
+| Entrada sin caché | 12964 | 12857 |
+| Entrada en caché | 76351 | 31872 |
+| Salida | 238 | 76 |
+| Total | 89553 | 44805 |
+| Segundos acumulados de CLI | 31,03 | 17,34 |
+
+La mayor diferencia corresponde a la caché. Los tiempos dependen del servicio y excluyen la preparación. No extrapolar a edición, conversaciones largas ni facturación. Los dos casos de código conservaron el flujo habitual y se comprobaron por regresión. Las comparaciones anteriores sin identificadores de traza completos no superan el nuevo criterio de evidencia.
 
 Si se observa una omisión o el coste de preparar el paquete supera el beneficio, omitir estas opciones y volver a la lectura habitual. Las fichas existentes y la base de tareas no requieren migración.

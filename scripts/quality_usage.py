@@ -6,9 +6,10 @@ from pathlib import Path
 import re
 
 if __package__:
-    from . import evaluate
+    from . import evaluate, source_packet
 else:
     import evaluate
+    import source_packet
 
 
 def require(value):
@@ -20,6 +21,9 @@ def usage(report):
     u = report["usage"]
     i, c, o = (u[k] for k in ("input_tokens", "cached_input_tokens", "output_tokens"))
     require(all(type(v) is int and v >= 0 for v in (i, c, o)) and c <= i and i + o > 0)
+    for key, value in (("total_input_plus_output", i + o), ("uncached_input_tokens", i - c)):
+        if key in u:
+            require(type(u[key]) is int and u[key] == value)
     seconds = report["seconds"]
     require(type(seconds) in (float, int) and math.isfinite(seconds) and seconds >= 0)
     return dict(total=i + o, input=i, uncached=i - c, cached=c, output=o, seconds=seconds)
@@ -27,14 +31,18 @@ def usage(report):
 
 def compare(before, after):
     require(before["variant"] == "before" and after["variant"] == "after")
+    require(before["trace_id"] != after["trace_id"])
     require(before["settings"] == after["settings"])
     settings = before["settings"]
     require(isinstance(settings, dict) and all(isinstance(settings.get(k), str) and settings[k].strip()
             for k in ("model", "effort", "sandbox", "cli", "instructions")))
     require(settings["sandbox"] == "read-only")
     for item in (before, after):
+        require(re.fullmatch("[0-9a-f]{64}", item["trace_id"]))
         require(item["passed"] is True and type(item["revision"]) is int)
-        require(not evaluate.require_case(item["case"])["mutable"])
+        case = evaluate.require_case(item["case"])
+        require(not case["mutable"])
+        source_packet.check(source_packet.render(case["files"]), item["fingerprint"])
         require(type(item["commands"]) is int and item["commands"] >= 0)
         require(re.fullmatch("[0-9a-f]{64}", item["fingerprint"]))
         require(evaluate.compare(item, item)["quality_gate"] == "pass")

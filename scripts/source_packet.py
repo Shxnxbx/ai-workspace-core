@@ -39,6 +39,10 @@ def packet(root, names):
         sources[path.as_posix()] = raw.decode("utf-8")
     if not sources:
         raise ValueError("No sources")
+    return render(sources)
+
+
+def render(sources):
     body = json.dumps(sources, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     if len(body.encode("utf-8")) > LIMIT:
         raise ValueError("Encoded packet exceeds budget")

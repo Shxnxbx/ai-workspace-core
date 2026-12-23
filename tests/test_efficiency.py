@@ -47,7 +47,8 @@ class EfficiencyTests(unittest.TestCase):
 
     def report(self, variant="before", extra=(), answer=None):
         trace = self.root / "test.jsonl"
-        events = [*extra, dict(type="item.completed", item=dict(type="agent_message", phase="final_answer",
+        events = [dict(type="thread.started", thread_id=variant), dict(type="turn.started"),
+                  *extra, dict(type="item.completed", item=dict(id="last", type="agent_message", phase="final_answer",
                                                                 text=answer or self.answer)),
                   dict(type="turn.completed", usage=dict(input_tokens=100, cached_input_tokens=90, output_tokens=5))]
         trace.write_text("\n".join(map(json.dumps, events)), encoding="utf8")
@@ -76,10 +77,22 @@ class EfficiencyTests(unittest.TestCase):
         before = self.report()
         after = self.report("after")
         after["usage"]["output_tokens"] += 1
+        after["usage"]["total_input_plus_output"] += 1
         result = quality_usage.compare(before, after)
         self.assertEqual(result["saved"]["total"], -1)
         self.assertEqual(result["before"]["uncached"], 10)
         self.assertEqual(result["before"]["total"], 105)
+
+    def test_bad_trace_and_reused_thread(self):
+        for event in (dict(type="item.started", item=dict(type="collab_tool_call", id="x")),
+                      dict(type="item.completed", item=dict(type="command_execution", id="x", status="failed", exit_code=1)),
+                      dict(type="turn.started"), dict(type="item.started", item=dict(type="command_execution", id="x"))):
+            with self.assertRaises(ValueError):
+                self.report(extra=[event])
+        before, after = self.report(), self.report("after")
+        for change in (dict(fingerprint="0" * 64), dict(trace_id=before["trace_id"])):
+            with self.assertRaises(ValueError):
+                quality_usage.compare(before | change, after | change)
 
     def test_dependency_changes_without_task_version_change(self):
         db = self.root / "board"
