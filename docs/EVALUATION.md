@@ -1,5 +1,7 @@
 # Batería de calidad y rendimiento
 
+Para medir calidad, tiempo y consumo agregado de tareas sobre el propio núcleo, consulta [contexto selectivo](FOCUS.md).
+
 Para comparar salida directa, paquetes y filas reconstruidas, sigue [el ensayo de salida](OUTPUT.md).
 
 No se carga en tareas normales. Casos sintéticos, reproducibles y sin datos privados:

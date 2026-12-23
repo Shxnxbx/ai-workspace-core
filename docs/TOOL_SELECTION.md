@@ -1,5 +1,7 @@
 # Selección de herramientas — bajo demanda
 
+Para sesiones independientes autocontenidas, consulta [contexto selectivo](FOCUS.md) antes de omitir aplicaciones. Conserva toda herramienta necesaria para obtener o contrastar evidencia.
+
 Calidad primero: elegir la fuente que puede responder al requisito con evidencia suficiente, no la herramienta más llamativa ni la más barata. Si el dato ya está verificado en el contexto y no exige actualización, responder directamente. Una ruta simple evidente no necesita el selector.
 
 ## Matriz de elección
