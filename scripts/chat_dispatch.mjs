@@ -36,10 +36,9 @@ export async function coordinate({relay, read, send, sleep, workspace, worker, r
       "Usa una sola acción y sustituye evidence por texto de hasta 1500 caracteres.",
       JSON.stringify(schema), "Datos:", JSON.stringify(job.data)
     ].join("\n")
-    const ready = await relay("status", {})
-    check(ready.version === version && !ready.paused && ready.pending === "uncertain" &&
-          ready.ticket === job.ticket &&
-          ready.destination === destination && Date.now() < until, "Stopped before send")
+    check(Date.now() < until, "Deadline before send")
+    const ready = await relay("begin", {version, destination, ticket: job.ticket})
+    check(ready.started === true, "Stopped before send")
     const ack = await send(destination, prompt)
     check(ack.threadId === destination && ack.turnId && ack.turnId !== before.turns[0]?.id,
           "Uncertain send, reconcile manually")
@@ -57,7 +56,15 @@ export async function coordinate({relay, read, send, sleep, workspace, worker, r
         check(turn.status === "completed" && !turn.error, "Turn failed")
         const messages = turn.items.filter(m => m.type === "agentMessage" && m.phase === "final_answer")
         check(messages.length === 1, "Missing or ambiguous reply")
-        reply = JSON.parse(messages[0].text)
+        const raw = messages[0].text
+        reply = JSON.parse(raw)
+        // Our contract is a flat object made exclusively of string pairs.
+        // Count original tokens as JSON.parse discards repeated keys.
+        check(reply && typeof reply === "object" && !Array.isArray(reply) &&
+              Object.values(reply).every(value => typeof value === "string") &&
+              (raw.match(/"(?:\\.|[^"\\])*"/g) || []).length === 2 * Object.keys(reply).length &&
+              !raw.replace(/"(?:\\.|[^"\\])*"/g, "").match(/[^\s{},:]/),
+              "Ambiguous or non-string JSON fields")
         break
       }
       await sleep(1500)

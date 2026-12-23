@@ -6,7 +6,7 @@ export async function localRun(tools, coordinate, {database, script, task, ...ro
   }
   if (!/^[a-z0-9][a-z0-9_.-]{0,79}$/.test(task)) throw new Error("Invalid task")
   const relay = async (op, args) => {
-    if (!["status", "claim", "sent", "receive"].includes(op)) throw new Error("Forbidden operation")
+    if (!["status", "claim", "begin", "sent", "receive"].includes(op)) throw new Error("Forbidden operation")
     const fields = ["version", "destination", "ticket", "turn"]
     const flags = fields.filter(k => Object.hasOwn(args, k)).map(k => {
       if (!/^[a-f0-9-]+$/.test(String(args[k]))) throw new Error("Invalid identifier")

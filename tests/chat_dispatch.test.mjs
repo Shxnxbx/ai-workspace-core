@@ -12,9 +12,13 @@ function setup() {
       log.push(op)
       if (op === "status") return {...state}
       if (op === "claim") {
-        state.pending = "uncertain"
+        state.pending = "reserved"
         state.ticket = "ticket" + state.version
         return {...state, kind: state.version === 2 ? "work" : "review", data: {revision: "t2"}}
+      }
+      if (op === "begin") {
+        state.pending = "uncertain"
+        return {started:true}
       }
       if (op === "sent") Object.assign(state, {pending: "sent", turn: data.turn})
       if (op === "receive") {
@@ -109,4 +113,20 @@ test("transport rejects shell metacharacters outside quoted data", async () => {
     await assert.rejects(localRun(tools, probe, {...options, ...bad}))
   }
   assert.equal(calls, 0)
+})
+
+test("duplicate actions including escaped keys never reach receive", async () => {
+  for (const raw of ['{"action":"return","action":"verify"}',
+                     '{"action":"return","\\u0061ction":"verify"}',
+                     '{"action":null,"action":"verify"}']) {
+    const {args, log} = setup()
+    const original = args.read
+    args.read = async id => {
+      const row = await original(id)
+      row.turns[1].items[0].text = raw
+      return row
+    }
+    await assert.rejects(coordinate(args), /Ambiguous/)
+    assert.ok(!log.includes("receive"))
+  }
 })

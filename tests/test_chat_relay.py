@@ -29,6 +29,7 @@ class RelayTests(unittest.TestCase):
         job = self.op("claim", version=version)
         receipt = dict(version=version, destination=job["destination"],
                        ticket=job["ticket"], turn=str(uuid4()))
+        self.op("begin", **receipt)
         self.op("sent", **receipt)
         return job, receipt
 
@@ -72,7 +73,36 @@ class RelayTests(unittest.TestCase):
                 return False
         with ThreadPoolExecutor(2) as pool:
             self.assertEqual(sum(pool.map(claim, range(2))), 1)
+        self.assertEqual(self.op("status")["pending"], "reserved")
+
+    def test_duplicates(self):
+        with self.assertRaises(ValueError):
+            relay.parse_reply('{"action":"return","action":"verify"}')
+
+    def test_pause_boundary(self):
+        old = self.op("claim", version=2)
+        self.op("pause", version=2)
+        self.op("resume", version=2)
+        new = self.op("claim", version=2)
+        with self.assertRaises(ValueError):
+            self.op("begin", version=2, destination=self.worker, ticket=old["ticket"])
+        self.op("begin", version=2, destination=self.worker, ticket=new["ticket"])
+        self.op("pause", version=2)
+        self.op("resume", version=2)
         self.assertEqual(self.op("status")["pending"], "uncertain")
+        self.assertEqual([x["event"] for x in self.op("log")],
+                         ["bind", "claim", "pause", "released", "resume", "claim", "begin", "pause", "resume"])
+
+    def test_reassignment_preserves_visibility(self):
+        job, receipt = self.send(2)
+        chat_tasks.run(self.path, "assign", "t", actor="lead", chat="desk", version=2,
+                       owner="new", to=str(uuid4()), next="new task")
+        status = self.op("status")
+        self.assertFalse(status["routed"])
+        self.assertEqual(status["pending"], "stale")
+        self.assertEqual(status["turn"], receipt["turn"])
+        with self.assertRaises(ValueError):
+            self.op("claim", version=3)
 
     def test_wrong_recipient_and_invalid_reply(self):
         job, receipt = self.send(2)
