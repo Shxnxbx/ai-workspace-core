@@ -44,6 +44,11 @@ class InstallerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             installer.install(self.home, "apply")
 
+    def test_quality_first(self):
+        rules = (ROOT / 'AGENTS.md').read_text(encoding='utf-8').splitlines()
+        first = next(line for line in rules if line.startswith('- '))
+        self.assertTrue(first.startswith('- Prioridad absoluta: calidad antes que tokens.'))
+
     def test_budget(self):
         self.assertLessEqual(len((ROOT / "AGENTS.md").read_bytes()), 2048)
 

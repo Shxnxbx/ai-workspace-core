@@ -1,5 +1,8 @@
 # Eficiencia y calidad
 
+## Calidad primero
+El objetivo de ahorrar contexto es liberar capacidad para precisión, profundidad y validación. Si una tarea requiere más análisis, consultas o pruebas, realizarlos. Nunca confundir menor consumo con mayor calidad; evaluar la calidad con los criterios del proyecto antes de evaluar eficiencia.
+
 ## Contexto bajo demanda
 - Empieza por el árbol, estado, diff y búsqueda por símbolos. Lee rangos de archivos relevantes y amplía según incertidumbre.
 - No volcar logs ni archivos binarios completos; conservar errores, comandos, código de salida y enlaces de evidencia.

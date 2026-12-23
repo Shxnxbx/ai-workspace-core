@@ -1,6 +1,8 @@
-# AI Workspace Core — v0.3.0
+# AI Workspace Core — v0.4.0
 
 Reglas comunes para todos los proyectos, con carga bajo demanda. Sin inventario, estado de aplicaciones ni código de otros proyectos.
+
+**Principio rector: primero mejorar la calidad del resultado; después optimizar recursos. Una optimización que reduce tokens pero empeora los resultados no es una optimización.** El contexto que evita errores, mejora evidencia o aporta precisión es inversión útil. El presupuesto de tamaño no es un límite al razonamiento ni a la investigación necesarios.
 
 ## Cómo funciona
 
@@ -31,6 +33,22 @@ Al actualizar: revisar la versión, git pull --ff-only en el clon y repetir --ap
 ## ChatGPT móvil o entornos sin el instalador
 
 > Consulta Shxnxbx/ai-workspace-core en main (o versión aprobada) y lee solo AGENTS.md. Aplica la ruta pertinente según mi tarea y las reglas locales del proyecto. Si falta acceso, dilo.
+
+## Vía directa para tareas sencillas
+
+Si la consulta es inequívoca, de solo lectura y bajo riesgo (por ejemplo verificar una versión desde un campo concreto), evita módulos, planes y búsquedas amplias. Lee la fuente exacta y verifica lo imprescindible. Si hay modificación, riesgo, ambigüedad o necesidad de evidencia adicional, escala a la ruta pertinente. No omitas instrucciones locales aplicables ni controles de seguridad. Codex carga la guía global al iniciar; no volver a pedirla por rutina durante esa sesión. En chat sin carga automática, una tarea trivial no exige recuperar todo el núcleo si no se ha pedido expresamente consultarlo y ya se conocen las reglas mínimas aplicables.
+
+## Tokens medidos por Codex
+
+Para comparar dos ejecuciones en sesiones nuevas, con modelo, esfuerzo, revisión, permisos y criterio de aceptación equivalentes, desde el directorio de cada escenario:
+
+```powershell
+codex exec --json --ephemeral --sandbox read-only "Verifica la versión del proyecto. Responde exactamente con el valor version. No modifiques nada." > before.jsonl
+# Repetir en el escenario optimizado, guardando after.jsonl.
+python scripts/token_usage.py --before before.jsonl --after after.jsonl --expect 0.6.0+6
+```
+
+El ejemplo es una tarea de lectura. Ejecutar solo pruebas autorizadas; no usar credenciales de API o generar gasto adicional sin consentimiento. En Windows PowerShell, redireccionar en UTF-8 (PowerShell 7 recomendado; el analizador también admite UTF-16 con BOM). Adaptar rutas al directorio del núcleo. Los archivos JSONL pueden contener texto de trabajo privado; conservarlos localmente, no publicarlos. El comparador acepta exactamente un turno completado por archivo, detecta errores y comprueba la respuesta esperada si se indica. No confunde tokens de caché con tokens nuevos, ni suma caché al total.
 
 ## Migrar reglas existentes y medir
 
