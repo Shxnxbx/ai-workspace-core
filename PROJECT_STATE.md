@@ -1,8 +1,12 @@
 # Estado del núcleo
 
-## 0.15.0 en revisión
+## 0.16.0 en revisión
 
-- Base 55cfcff. Lotes de consultas compatibles de solo lectura. Resultados sintéticos y límites en docs/UNCACHED.md. Pendiente de decisión humana.
+- Base 0cc0013. Transporte opcional de filas con validación y reconstrucción local. Ver docs/OUTPUT.md. Pendiente de decisión humana.
+
+## 0.15.0
+
+- Integrada mediante PR #15. Lotes de consultas compatibles de solo lectura. Resultados sintéticos y límites en docs/UNCACHED.md.
 
 ## 0.14.0
 
