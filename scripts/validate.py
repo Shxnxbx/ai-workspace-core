@@ -3,6 +3,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = (
+    "manifest.json", "docs/POINTERS.md", "scripts/resolve.py",
     "docs/EVENTS.md", "scripts/event_cycle.mjs",
     "docs/PEER_CYCLE.md", "scripts/peer_cycle.mjs", "tests/peer_cycle.test.mjs",
     "docs/ADAPTIVE.md", "scripts/adaptive.py", "scripts/project_trial.py", "tests/test_adaptive.py",
@@ -49,6 +50,15 @@ def validate():
         first_rule = next((line for line in guide.read_text(encoding="utf-8").splitlines() if line.startswith("- ")), "")
         if not first_rule.startswith("- Prioridad absoluta: calidad antes que tokens."):
             errors.append("Quality-first principle must remain the first global rule.")
+    import json
+    from resolve import EXPECTED, resolve
+    routes = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))["routes"]
+    if set(routes) != set(EXPECTED):
+        errors.append("Unexpected or missing capability")
+    try:
+        resolve(list(routes))
+    except (ValueError, KeyError, TypeError, AttributeError, OSError, RuntimeError) as error:
+        errors.append(str(error))
     return errors
 
 if __name__ == "__main__":

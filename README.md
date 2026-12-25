@@ -1,4 +1,6 @@
-# AI Workspace Core — v0.22.0
+# AI Workspace Core — v0.23.0
+
+[Índice y carga selectiva](docs/POINTERS.md). Consulta [manifest.json](manifest.json) solo para resolución manual.
 
 [Reposo por eventos y medición por participante](docs/EVENTS.md).
 
