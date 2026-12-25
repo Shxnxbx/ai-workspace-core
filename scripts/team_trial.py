@@ -30,12 +30,18 @@ def compare(case, expected, direct, team, seen):
         totals = dict(total=0, input=0, cached=0, uncached=0, output=0)
         passed = checks = sessions = 0
         wall = 0
+        first = None
         previous = None
         for roles, oracle, rows in zip(layout, expected, stages):
             require(isinstance(oracle, dict) and oracle and isinstance(rows, dict))
             require(set(rows) == set(roles if mode == "team" else CENTRAL))
             starts, ends, outputs = [], [], {}
-            for row in rows.values():
+            groups = list(oracle)
+            if len(rows) > 1:
+                require(len(groups) == len(roles))
+            for role, row in rows.items():
+                assigned = groups if len(rows) == 1 else [groups[roles.index(role)]]
+                require(row["groups"] == assigned)
                 require(isinstance(row["settings"], str) and row["settings"].strip())
                 if settings is None:
                     settings = row["settings"]
@@ -54,8 +60,11 @@ def compare(case, expected, direct, team, seen):
                     totals[key] += counters[key]
                 result = json.loads(message, object_pairs_hook=quality_usage.unique)
                 require(isinstance(result, dict) and result and not (result.keys() & outputs.keys()))
+                require(set(result) == set(assigned))
                 outputs.update(result)
             require(max(starts) < min(ends))
+            if first is None:
+                first = min(starts)
             previous = max(ends)
             wall += previous - min(starts)
             require(outputs.keys() == oracle.keys())
@@ -65,7 +74,8 @@ def compare(case, expected, direct, team, seen):
                 require(isinstance(actual, list) and len(actual) == len(vectors))
                 checks += len(vectors)
                 passed += sum(canonical(a) == canonical(b) for a, b in zip(actual, vectors))
-        reports[mode] = dict(**totals, seconds=round(wall, 3), sessions=sessions,
+        reports[mode] = dict(**totals, seconds=round(previous-first, 3),
+                             stage_seconds=round(wall, 3), sessions=sessions,
                              passed=passed, checks=checks)
     seen.update(ids)
     ok = all(r["passed"] == r["checks"] for r in reports.values())

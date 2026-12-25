@@ -3,7 +3,7 @@
   "routes": {
     "team_trial": {
       "path": "docs/TEAM_TRIAL.md",
-      "sha256": "8cac32c2044503632c2621d76e2f0051e55f82400400e9b381931ae15dd2d3df"
+      "sha256": "32da69b569e336b80e67e155141019867fbd2c2c71e0f877f68bb81af44b5f1d"
     },
     "team": {
       "path": "docs/TEAM.md",
