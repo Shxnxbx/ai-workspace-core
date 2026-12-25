@@ -1,4 +1,6 @@
-# AI Workspace Core — v0.25.0
+# AI Workspace Core — v0.26.0
+
+[Comparación de cuatro escenarios frente a la directa](docs/TEAM_TRIAL.md).
 
 [Composición de equipos por tarea](docs/TEAM.md).
 

@@ -1,9 +1,13 @@
 {
-  "version": "0.25.0",
+  "version": "0.26.0",
   "routes": {
+    "team_trial": {
+      "path": "docs/TEAM_TRIAL.md",
+      "sha256": "8cac32c2044503632c2621d76e2f0051e55f82400400e9b381931ae15dd2d3df"
+    },
     "team": {
       "path": "docs/TEAM.md",
-      "sha256": "f30b0ca3f1933d2f0c45c06e36f8a04547e16e4e2515cfd7c69389e3bad344de"
+      "sha256": "09f8863bbd73df2de8861a2886e9f41d9a0247fabb79b8bf114e4d1966152a0b"
     },
     "peer_reference": {
       "path": "docs/PEER_REFERENCE.md",
@@ -75,7 +79,7 @@
     },
     "bootstrap": {
       "path": "docs/BOOTSTRAP.md",
-      "sha256": "b689c824339d6549d7d27d39bd9da430be854103d7c1841c6639e9c0f741dcd0"
+      "sha256": "6e09ad8b1e4fbee20c24e18785bf428739bd9f2e8af60e27173655e781529195"
     },
     "change": {
       "path": "playbooks/change.md",
