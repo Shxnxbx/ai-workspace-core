@@ -11,6 +11,8 @@ Al crecer la complejidad, el controlador recompone el equipo en el mismo turno a
 
 ## Ejecución
 
+Usa identificadores nativos canónicos, nunca alias ni nombres visibles. Comprueba que distintas identidades representan participantes independientes. Si no se puede comprobar, mantén la revisión pendiente.
+
 1. stop, blocked y recheck impiden iniciar agentes. Informa del obstáculo concreto. gather, direct, focused y repair se resuelven localmente. Antes de cualquier transición concilia reconcile con la actividad real. Nunca canceles, dupliques ni reutilices trabajo incompatible. Si falta confirmación de entrega, detente.
 2. En delegate resuelve orchestration y solo los perfiles de start. Lanza mediante la herramienta nativa disponible en este mismo turno si la autorización continúa vigente. Entrega objetivo, revisión, criterios, fuentes mínimas y límites. Registra el identificador real. keep conserva encargos activos sin reenviar. En chats persistentes aplica events con permiso local por emisor. Termina tras enviar y reanuda por mensaje. Una propuesta del selector no demuestra una ejecución.
 3. Al recibir resultados comprueba su procedencia y retira el encargo de active solo tras conciliación. Actualiza los hechos y recalcula. Si la dificultad desaparece, vuelve a la vía directa. finish cierra únicamente la tarea comprobada. No aprueba cambios del núcleo ni concede permisos para publicar o desplegar.

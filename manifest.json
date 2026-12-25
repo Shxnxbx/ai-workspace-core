@@ -3,7 +3,7 @@
   "routes": {
     "team": {
       "path": "docs/TEAM.md",
-      "sha256": "a3ed8bfe60353b2b330a9cdb7f749deb939eaab31f60d62c1d72f0456283e0fc"
+      "sha256": "f30b0ca3f1933d2f0c45c06e36f8a04547e16e4e2515cfd7c69389e3bad344de"
     },
     "peer_reference": {
       "path": "docs/PEER_REFERENCE.md",

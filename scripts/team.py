@@ -16,7 +16,7 @@ def require(ok):
 
 
 def label(value):
-    return isinstance(value, str) and bool(value.strip())
+    return isinstance(value, str) and bool(value) and value == value.strip()
 
 
 def compose(*, task, revision, authorized, complete, checked, available, active,
@@ -38,7 +38,7 @@ def compose(*, task, revision, authorized, complete, checked, available, active,
         require(isinstance(review["authors"], list) and review["authors"] and
                 all(label(a) for a in review["authors"]))
         require(label(review["reviewer"]) and label(review["evidence"]))
-        require(review["reviewer"] not in review["authors"])
+        require(review["reviewer"].casefold() not in {a.casefold() for a in review["authors"]})
         require(review["task"] == task and review["revision"] == revision)
         verified = True
     decision = decide(authorized=authorized, complete=complete, linked=linked,
