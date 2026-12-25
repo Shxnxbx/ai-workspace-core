@@ -50,7 +50,16 @@ export function eventReport(route, steps, usage=[]) {
   const separate = first.id !== last.id
   const gap = separate && count(first.completedAt) && count(last.startedAt)
     ? last.startedAt-first.completedAt : null
-  return {audit, roles, separate, centralGapSeconds:gap,
+  requireValid(gap===null || gap>=0)
+  const activeAfterSend = steps.flatMap(({source:{turn}},i)=>{
+    const sent = turn.items.findIndex(item=>item.id===audit.receipts[i].call &&
+      item.type==="mcpToolCall" && item.tool==="send_message_to_thread")
+    requireValid(sent>=0)
+    return turn.items.slice(sent+1).some(item=>
+      /ToolCall|Execution|fileChange|webSearch|functionCall$|^toolCall/i.test(item.type))
+      ? [turn.id] : []
+  })
+  return {audit, roles, separate, centralGapSeconds:gap, activeAfterSend,
     turns:turns.size, measured:metrics.size,
     tokens:metrics.size===turns.size ? sum(usage) : null}
 }
