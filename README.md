@@ -1,4 +1,6 @@
-# AI Workspace Core — v0.23.0
+# AI Workspace Core — v0.24.0
+
+[Inicialización desde GitHub](docs/BOOTSTRAP.md) y referencias al contrato en [coordinación](docs/PEER_CYCLE.md).
 
 [Índice y carga selectiva](docs/POINTERS.md). Consulta [manifest.json](manifest.json) solo para resolución manual.
 
