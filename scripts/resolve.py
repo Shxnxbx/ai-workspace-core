@@ -8,6 +8,24 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "0.23.0"
+EXPECTED = {
+    "change": ("playbooks/change.md", ()),
+    "review": ("playbooks/review.md", ()),
+    "research": ("playbooks/research.md", ()),
+    "implementer": ("agents/implementer.toml", ()),
+    "researcher": ("agents/researcher.toml", ()),
+    "critical_reviewer": ("agents/critical_reviewer.toml", ()),
+    "verifier": ("agents/verifier.toml", ()),
+    "continuity": ("docs/CONTINUITY.md", ()),
+    "engineering": ("docs/ENGINEERING.md", ()),
+    "adaptive": ("docs/ADAPTIVE.md", ()),
+    "tools": ("docs/TOOL_SELECTION.md", ()),
+    "recovery": ("docs/FAILURE_RECOVERY.md", ()),
+    "orchestration": ("docs/ORCHESTRATION.md", ()),
+    "improvement": ("docs/SELF_IMPROVEMENT.md", ()),
+    "peer": ("docs/PEER_CYCLE.md", ()),
+    "events": ("docs/EVENTS.md", ("peer",)),
+}
 
 
 def unique(pairs):
@@ -38,7 +56,10 @@ def resolve(keys, root=ROOT):
             raise ValueError("Unknown or cyclic capability: " + key)
         active.add(key)
         route = index[key]
-        for dep in route.get("requires", []):
+        deps = route.get("requires", [])
+        if not isinstance(deps, list) or EXPECTED.get(key) != (route["path"], tuple(deps)):
+            raise ValueError("Unexpected capability mapping: " + key)
+        for dep in deps:
             visit(dep)
         name = route["path"]
         if not re.fullmatch(r"(?:(?:docs|playbooks)/[\w-]+\.md|agents/[\w-]+\.toml)", name, re.ASCII):

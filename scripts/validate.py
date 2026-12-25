@@ -51,14 +51,14 @@ def validate():
         if not first_rule.startswith("- Prioridad absoluta: calidad antes que tokens."):
             errors.append("Quality-first principle must remain the first global rule.")
     import json
-    from resolve import resolve
+    from resolve import EXPECTED, resolve
     routes = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))["routes"]
-    required = set("change review research continuity engineering adaptive tools recovery improvement orchestration peer events implementer researcher verifier critical_reviewer".split())
-    if not required.issubset(routes):
-        errors.append("Missing capability")
-    resolve(list(routes))
-    if list(resolve(["events"])) != ["docs/PEER_CYCLE.md", "docs/EVENTS.md"]:
-        errors.append("Incomplete event protocol")
+    if set(routes) != set(EXPECTED):
+        errors.append("Unexpected or missing capability")
+    try:
+        resolve(list(routes))
+    except (ValueError, KeyError, TypeError, AttributeError, OSError, RuntimeError) as error:
+        errors.append(str(error))
     return errors
 
 if __name__ == "__main__":
