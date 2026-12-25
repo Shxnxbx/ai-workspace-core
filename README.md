@@ -1,4 +1,6 @@
-# AI Workspace Core — v0.21.0
+# AI Workspace Core — v0.22.0
+
+[Reposo por eventos y medición por participante](docs/EVENTS.md).
 
 [Coordinación directa entre chats](docs/PEER_CYCLE.md). Entrega, devolución, corrección y dictamen con autorización local y trazabilidad nativa.
 
