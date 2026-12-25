@@ -1,0 +1,72 @@
+{
+  "version": "0.23.0",
+  "routes": {
+    "change": {
+      "path": "playbooks/change.md",
+      "sha256": "f014d0caa45ee0c8a856f8f2f175175c1e90eb25e06205b1d380f2ad765bfcfb"
+    },
+    "review": {
+      "path": "playbooks/review.md",
+      "sha256": "4e6fc5a4b8107490b7561156db19b0f6670ed00df1591491c9aebc1c8c950479"
+    },
+    "research": {
+      "path": "playbooks/research.md",
+      "sha256": "ee505123ea897756f2156697bf7523a6fb84007c5b3129c93de0aa3319520d02"
+    },
+    "implementer": {
+      "path": "agents/implementer.toml",
+      "sha256": "a247ba972c8e72548f023283e1e0ba32006417a5ca795c9862a0171b940910cc"
+    },
+    "researcher": {
+      "path": "agents/researcher.toml",
+      "sha256": "af58631e73c0e505dbd4ac55045d0737b10b4fddb5e1b7b6c99b5f70175fbb5d"
+    },
+    "critical_reviewer": {
+      "path": "agents/critical_reviewer.toml",
+      "sha256": "100c665b26a2d1cfcd6c1ef825937f785b8bb64a15d0491a41cb751736f1ae2b"
+    },
+    "verifier": {
+      "path": "agents/verifier.toml",
+      "sha256": "aa3f11d240403b41793e7027ebf668d3e90585941fe821fbc1bc05b05f149c86"
+    },
+    "continuity": {
+      "path": "docs/CONTINUITY.md",
+      "sha256": "5f44150713892976d173954c768ae1a6d464df368f218283a03eb5aff2fd0595"
+    },
+    "engineering": {
+      "path": "docs/ENGINEERING.md",
+      "sha256": "6a78c58c7db2cf429cabbf21091ab778a46d344c90965d5a7f9b94712ee8e6c7"
+    },
+    "adaptive": {
+      "path": "docs/ADAPTIVE.md",
+      "sha256": "23ac6eba0c34905bba85c71d5e3a69d501ff64e50ec1d10a2536bdcfbdf3f7c2"
+    },
+    "tools": {
+      "path": "docs/TOOL_SELECTION.md",
+      "sha256": "411a40679ee4d46e241262c15f863338189e43ecbacbe30a961ec8b815afbbee"
+    },
+    "recovery": {
+      "path": "docs/FAILURE_RECOVERY.md",
+      "sha256": "1e93a012d4b4309887890e9a2e2af80b1d1c270045615e8ee814d082529d2671"
+    },
+    "orchestration": {
+      "path": "docs/ORCHESTRATION.md",
+      "sha256": "8704f3f3f4979848e0f4a67b3def98349b9d325b1b904d086a2a54b36b69c86f"
+    },
+    "improvement": {
+      "path": "docs/SELF_IMPROVEMENT.md",
+      "sha256": "f72a10e2bebd5d002d993eda88fe13467c41d48068c8b81139e8d9c3fcaf5275"
+    },
+    "peer": {
+      "path": "docs/PEER_CYCLE.md",
+      "sha256": "551646ff0e5949c22f9b0a08ff2678f4ba2dc0418c6992ee90c07701eab2b79e"
+    },
+    "events": {
+      "path": "docs/EVENTS.md",
+      "sha256": "48fe892831185b42275e984723fcc8c3796e60396196f53ea0e16c7b25a62da8",
+      "requires": [
+        "peer"
+      ]
+    }
+  }
+}

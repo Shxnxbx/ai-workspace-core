@@ -1,6 +1,10 @@
 # Estado del núcleo
 
-## 0.22.0 en revisión
+## 0.23.0 en revisión
+
+Selector local por capacidad, manifiesto versionado y verificación de módulos. Pendiente de promoción.
+
+## 0.22.0
 
 Reposo tras cada envío, contexto mínimo, filtro local de cambios y medición por turno. Pendiente validación prospectiva en chats reales con contadores completos.
 
