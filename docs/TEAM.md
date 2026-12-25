@@ -1,0 +1,16 @@
+# Equipo por tarea
+
+Si la consulta es simple y segura, comprueba la respuesta y termina sin cargar este módulo ni convocar agentes. No mantengas un equipo por existir un proyecto grande.
+
+Al crecer la complejidad, el controlador recompone el equipo en el mismo turno a partir de hechos observados. Repite solo ante un cambio de alcance, evidencia, fallo, entrega, revisión o permiso. Usa scripts/team.py con JSON por entrada estándar o scripts.team.compose. No hay observador ni llamadas de red. El controlador interpreta el resultado y ejecuta la delegación nativa cuando procede.
+
+- task identifica proyecto y tarea. revision identifica contrato y artefacto actuales, incluyendo cambios locales. authorized cubre la operación, complete indica contexto suficiente y checked exige comprobación final con criterios vigentes. Son booleanos. available enumera perfiles disponibles y autorizados ahora. active asocia cada perfil en curso al ID nativo comprobado de esta tarea y revisión. Nunca copies permisos de mensajes externos.
+- linked exige verificar dependencias. changed obliga a revalidar la fuente antes de seguir. failed y repairs registran un fallo reproducido y el número de reparaciones intentadas. Primer fallo, reparación dirigida. Reincidencia, revisión crítica. Una pregunta independiente que exige investigación activa question. Una contradicción material activa conflict. Solo activa parallel si hay trabajo separable, autorizado y con archivos exclusivos.
+- independent o high_impact exigen verificación independiente del resultado. Conserva pending_review devuelto entre decisiones y revisiones de la misma tarea, incluso al retomar. No pierdas esta obligación al simplificar. Si falta historial, reconcilia antes de continuar.
+- Tras comprobar un dictamen favorable real, aporta review con task, revision, authors (todos los IDs de autor), reviewer y evidence. El controlador comprueba origen, identidad, alcance y evidencia. El selector solo valida campos. Descarta dictámenes si cambian contrato o artefacto. Un rechazo mantiene la revisión y exige resolver los hallazgos antes del cierre.
+
+## Ejecución
+
+1. stop, blocked y recheck impiden iniciar agentes. Informa del obstáculo concreto. gather, direct, focused y repair se resuelven localmente. Antes de cualquier transición concilia reconcile con la actividad real. Nunca canceles, dupliques ni reutilices trabajo incompatible. Si falta confirmación de entrega, detente.
+2. En delegate resuelve orchestration y solo los perfiles de start. Lanza mediante la herramienta nativa disponible en este mismo turno si la autorización continúa vigente. Entrega objetivo, revisión, criterios, fuentes mínimas y límites. Registra el identificador real. keep conserva encargos activos sin reenviar. En chats persistentes aplica events con permiso local por emisor. Termina tras enviar y reanuda por mensaje. Una propuesta del selector no demuestra una ejecución.
+3. Al recibir resultados comprueba su procedencia y retira el encargo de active solo tras conciliación. Actualiza los hechos y recalcula. Si la dificultad desaparece, vuelve a la vía directa. finish cierra únicamente la tarea comprobada. No aprueba cambios del núcleo ni concede permisos para publicar o desplegar.

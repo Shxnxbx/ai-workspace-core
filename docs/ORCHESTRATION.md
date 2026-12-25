@@ -4,6 +4,7 @@
 El interlocutor principal es el coordinador cuando la tarea lo requiere. No lanzar un coordinador adicional ni cargar todos los perfiles. Aplicar AGENTS.md del núcleo aprobado y reglas locales; identificar objetivo, proyecto (o ámbito no técnico), criterios, restricciones y fuentes primarias. Para software registrar rama/HEAD en tareas complejas; para investigación, fecha y versión de fuentes. No trasladar datos privados entre proyectos ni ampliar permisos. El usuario conserva decisiones sensibles y aprobación de cambios.
 
 ## Política de activación
+Si cambia la complejidad durante el trabajo, resuelve team y reevalúa solo los encargos necesarios.
 - Directa: tarea inequívoca y bajo riesgo, fuente exacta y comprobación necesaria. Cero delegaciones.
 - Especializada: usar una skill o herramienta si basta una sola ejecución. No abrir un subagente solo por aplicar un procedimiento.
 - Delegada: usar un subagente cuando una pregunta independiente, especialización o búsqueda paralela aporta calidad material o reduce retrabajo. Priorizar perfiles disponibles y apropiados; no simular su existencia.

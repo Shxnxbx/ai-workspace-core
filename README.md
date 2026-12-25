@@ -1,4 +1,6 @@
-# AI Workspace Core — v0.24.0
+# AI Workspace Core — v0.25.0
+
+[Composición de equipos por tarea](docs/TEAM.md).
 
 [Inicialización desde GitHub](docs/BOOTSTRAP.md) y referencias al contrato en [coordinación](docs/PEER_CYCLE.md).
 

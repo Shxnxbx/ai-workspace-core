@@ -1,6 +1,10 @@
 # Estado del núcleo
 
-## 0.24.0 en revisión
+## 0.25.0 en revisión
+
+Salida directa y recomposición por cambios de dificultad. La delegación requiere capacidad nativa y autorización vigente.
+
+## 0.24.0
 
 Inicio con SHA de GitHub, cobertura de punteros y contrato compacto opcional. Pendiente de promoción.
 
