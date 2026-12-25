@@ -1,5 +1,7 @@
 # Carga selectiva
 
+En cada cambio revisa si añade o modifica módulos. Registra toda guía de docs y playbooks y todo perfil de agents en EXPECTED y manifest.json con dependencias y huella. Ejecuta scripts/validate.py. Para iniciar proyectos resuelve bootstrap.
+
 El selector local contrasta cada clave con la ruta y dependencias permitidas en EXPECTED. Revisa este contrato por separado al ampliar el catálogo. En acceso remoto manual comprueba también la correspondencia antes de usar el texto.
 
 Usa una revisión aprobada del núcleo. Desde GitHub fija un único SHA y lee AGENTS.md. Si solo tienes acceso remoto, consulta manifest.json en esa revisión y sigue únicamente requires y path de las claves necesarias, sin ejecutar archivos remotos. Si falta evidencia de versión o integridad, detente y avisa. No mezcles revisiones.

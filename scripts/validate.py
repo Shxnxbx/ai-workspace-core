@@ -3,6 +3,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = (
+    "scripts/bootstrap.py", "docs/BOOTSTRAP.md",
     "manifest.json", "docs/POINTERS.md", "scripts/resolve.py",
     "docs/EVENTS.md", "scripts/event_cycle.mjs",
     "docs/PEER_CYCLE.md", "scripts/peer_cycle.mjs", "tests/peer_cycle.test.mjs",
@@ -53,6 +54,11 @@ def validate():
     import json
     from resolve import EXPECTED, resolve
     routes = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))["routes"]
+    modules = {p.relative_to(ROOT).as_posix() for folder, ext in
+               (("docs", "*.md"), ("playbooks", "*.md"), ("agents", "*.toml"))
+               for p in (ROOT / folder).rglob(ext)}
+    if modules != {path for path, _ in EXPECTED.values()}:
+        errors.append("Unindexed or missing module")
     if set(routes) != set(EXPECTED):
         errors.append("Unexpected or missing capability")
     try:

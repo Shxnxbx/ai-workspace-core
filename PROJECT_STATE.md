@@ -1,6 +1,10 @@
 # Estado del núcleo
 
-## 0.23.0 en revisión
+## 0.24.0 en revisión
+
+Inicio con SHA de GitHub, cobertura de punteros y contrato compacto opcional. Pendiente de promoción.
+
+## 0.23.0
 
 Selector local por capacidad, manifiesto versionado y verificación de módulos. Pendiente de promoción.
 

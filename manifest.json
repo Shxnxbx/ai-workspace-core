@@ -1,6 +1,78 @@
 {
-  "version": "0.23.0",
+  "version": "0.24.0",
   "routes": {
+    "peer_reference": {
+      "path": "docs/PEER_REFERENCE.md",
+      "sha256": "d96f98fc22157fb60cf40852aac635dcd3b52fae219e776d2e36e2e2c91d9f1b"
+    },
+    "event_metrics": {
+      "path": "docs/EVENT_METRICS.md",
+      "sha256": "01627ca028b41e3de42cbb4f363226300a3379c4f63b740636853a4b3b45f081"
+    },
+    "agents_architecture": {
+      "path": "docs/AGENTS_ARCHITECTURE.md",
+      "sha256": "bfb4e975a96dcc02463ca8f2c1fd56cf8b39ede6c50e89e878f68b4746a2543a"
+    },
+    "autonomy": {
+      "path": "docs/AUTONOMY.md",
+      "sha256": "1ee4bcbc6117cd30d5e5de0c799fe9b1018ae3c9ade004499a8075d82a5d9240"
+    },
+    "background": {
+      "path": "docs/BACKGROUND.md",
+      "sha256": "1dc710214cf8103cddcb6a72f1533765761b7c3498abdd5b99788e2ed95212d0"
+    },
+    "desktop_setup": {
+      "path": "docs/DESKTOP_SETUP.md",
+      "sha256": "748334c790571677511f4bfe3c7effd23ce90f4b3dd7f2504a8f7c00fb1c1460"
+    },
+    "direct": {
+      "path": "docs/DIRECT.md",
+      "sha256": "b6e37aad456008b9d7f96218f9ea4d586781ebb48f683b85f79b333d5b67df67"
+    },
+    "efficiency": {
+      "path": "docs/EFFICIENCY.md",
+      "sha256": "3ad56e346c65d5b14086749f4616de211f69b55eff16639fbb9ef7475aee05b3"
+    },
+    "evaluation": {
+      "path": "docs/EVALUATION.md",
+      "sha256": "c4a910f942bb1815b4cb26df8c0a8de48c337a87ea090ab40caff7e98f09b5fe"
+    },
+    "focus": {
+      "path": "docs/FOCUS.md",
+      "sha256": "02e3572e515ff1b73d3ec5a03d4f822f9659ad41175ed0c1c3df26169e500303"
+    },
+    "migration": {
+      "path": "docs/MIGRATION.md",
+      "sha256": "01b6cc77696c628bd1cdb55d489812969a1585d386d6237772f91dc178d18d3e"
+    },
+    "multichat": {
+      "path": "docs/MULTICHAT.md",
+      "sha256": "f7ecea714a9db6cbb7e6441d6c1e79519a3b4800ae6fef67ec3739ee99892d13"
+    },
+    "output": {
+      "path": "docs/OUTPUT.md",
+      "sha256": "4cd13fb9198104a23c0f7da8d0b57b65f5e34b2be6f22619fbf743d01663019e"
+    },
+    "pointers": {
+      "path": "docs/POINTERS.md",
+      "sha256": "4daa581610f2ae2da3e48267e5fbb25c7a46737ac5cf07b43088336b5d019eef"
+    },
+    "release_011": {
+      "path": "docs/RELEASE_011.md",
+      "sha256": "46581854a16569774f075e527d7672aad379fff8217f4cf1952b140ed5aa769d"
+    },
+    "uncached": {
+      "path": "docs/UNCACHED.md",
+      "sha256": "e3a0846c53aa89483997ba0df3ad317866eb5b010f59a20070bf9d41fc6f37d5"
+    },
+    "verification": {
+      "path": "docs/VERIFIER.md",
+      "sha256": "c128056456a9054931d4f2215c60476eb958fa9d4d98eea03bf18a6409c315d6"
+    },
+    "bootstrap": {
+      "path": "docs/BOOTSTRAP.md",
+      "sha256": "23c70e228c0588df73c806a00d202cde95221323b70baf9ca91ed3f96eeb1411"
+    },
     "change": {
       "path": "playbooks/change.md",
       "sha256": "f014d0caa45ee0c8a856f8f2f175175c1e90eb25e06205b1d380f2ad765bfcfb"
@@ -59,11 +131,11 @@
     },
     "peer": {
       "path": "docs/PEER_CYCLE.md",
-      "sha256": "551646ff0e5949c22f9b0a08ff2678f4ba2dc0418c6992ee90c07701eab2b79e"
+      "sha256": "1e94894c071b626cf40306c1222a9168f58c41a9b066d276bfcbe4eb0556a31d"
     },
     "events": {
       "path": "docs/EVENTS.md",
-      "sha256": "48fe892831185b42275e984723fcc8c3796e60396196f53ea0e16c7b25a62da8",
+      "sha256": "81f2646a06072f50e00f0e5fe0fe935080929dcd9521259add47c4f6b31703f8",
       "requires": [
         "peer"
       ]

@@ -5,6 +5,7 @@ const id = s => valid(s) && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test
 const roles = ["central", "worker", "reviewer"]
 
 function validate(route) {
+  check(route.compact === undefined || typeof route.compact === "boolean")
   check(valid(route.task) && /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(route.task))
   check(valid(route.workspace) && roles.every(k => id(route[k])))
   check(new Set(roles.map(k => route[k])).size === 3)
@@ -25,9 +26,18 @@ function next(route, state, action) {
           from: route[actor], to: route[to]}
 }
 
+// A recipient first receives the literal contract. References are scoped to
+// the single reconciled assignment, never to an external document or URL.
+function contractFor(route, action, revision) {
+  if (!route.compact || action === "assign" || (action === "submit" && revision === 1))
+    return route.contract
+  return {assign: route.task}
+}
+
 function advance(route, state, message) {
   check(Object.keys(message).sort().join(",") === "action,body,contract,from,previous,revision,task,to")
-  check(message.task === route.task && message.contract === route.contract)
+  check(message.task === route.task && JSON.stringify(message.contract) ===
+    JSON.stringify(contractFor(route, message.action, state.revision)))
   check(message.revision === state.revision && message.previous === state.previous)
   check(valid(message.body) && typeof message.action === "string")
   const step = next(route, state, message.action)
@@ -46,7 +56,8 @@ export function planPeer({route, history, sender, grant, action, body}) {
   check(grant?.active === true && grant.task === route.task && grant.sender === sender)
   check(grant.destination === step.to && grant.action === action && grant.workspace === route.workspace)
   check(grant.limit === route.limit && grant.contract === route.contract && id(grant.userTurn))
-  const message = {task: route.task, contract: route.contract, revision: state.revision,
+  check(!route.compact || grant.compact === true)
+  const message = {task: route.task, contract: contractFor(route, action, state.revision), revision: state.revision,
                    previous: state.previous, from: sender, to: step.to, action, body}
   advance(route, state, message)
   return {threadId: step.to, prompt: JSON.stringify(message)}
@@ -115,6 +126,7 @@ function checkInitiation(turn, sent) {
 // Each step is an operator-labelled edge with the complete original and receiving turns.
 export function auditNative(route, steps) {
   validate(route)
+  check(!route.compact || valid(route.contract))
   check(Array.isArray(steps) && steps.length >= 2 && steps.length <= 3 + 2 * route.limit)
   const receipts = [], used = new Set()
   let state = {actor: "central", revision: 1, previous: null}

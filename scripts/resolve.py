@@ -7,8 +7,26 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.23.0"
+VERSION = "0.24.0"
 EXPECTED = {
+    "peer_reference": ("docs/PEER_REFERENCE.md", ()),
+    "event_metrics": ("docs/EVENT_METRICS.md", ()),
+    "agents_architecture": ("docs/AGENTS_ARCHITECTURE.md", ()),
+    "autonomy": ("docs/AUTONOMY.md", ()),
+    "background": ("docs/BACKGROUND.md", ()),
+    "desktop_setup": ("docs/DESKTOP_SETUP.md", ()),
+    "direct": ("docs/DIRECT.md", ()),
+    "efficiency": ("docs/EFFICIENCY.md", ()),
+    "evaluation": ("docs/EVALUATION.md", ()),
+    "focus": ("docs/FOCUS.md", ()),
+    "migration": ("docs/MIGRATION.md", ()),
+    "multichat": ("docs/MULTICHAT.md", ()),
+    "output": ("docs/OUTPUT.md", ()),
+    "pointers": ("docs/POINTERS.md", ()),
+    "release_011": ("docs/RELEASE_011.md", ()),
+    "uncached": ("docs/UNCACHED.md", ()),
+    "verification": ("docs/VERIFIER.md", ()),
+    "bootstrap": ("docs/BOOTSTRAP.md", ()),
     "change": ("playbooks/change.md", ()),
     "review": ("playbooks/review.md", ()),
     "research": ("playbooks/research.md", ()),
@@ -42,9 +60,9 @@ def read(root, name):
     return path.read_text(encoding="utf-8")
 
 
-def resolve(keys, root=ROOT):
+def resolve(keys, root=ROOT, *, version=VERSION):
     data = json.loads(read(root, "manifest.json"), object_pairs_hook=unique)
-    if data["version"] != VERSION:
+    if data["version"] != version:
         raise ValueError("Unexpected core version")
     index = data["routes"]
     result, active, done = {}, set(), set()
