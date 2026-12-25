@@ -1,6 +1,10 @@
 # Estado del núcleo
 
-## 0.21.0 en revisión
+## 0.22.0 en revisión
+
+Reposo tras cada envío, contexto mínimo, filtro local de cambios y medición por turno. Pendiente validación prospectiva en chats reales con contadores completos.
+
+## 0.21.0
 
 - Base 6791dae. Ciclo opcional entre tres conversaciones persistentes. Se contrastó el transporte con un ciclo real anterior. Falta un ciclo nuevo con el formato estructurado. Ver docs/PEER_CYCLE.md. Pendiente de decisión humana.
 

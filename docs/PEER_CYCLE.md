@@ -1,6 +1,6 @@
 # Ciclo directo entre tres conversaciones persistentes
 
-Para una tarea acotada de lectura con datos sintéticos o saneados. El central inicia una vez. El ejecutor y el verificador se envían directamente las revisiones. El central observa y consolida. No requiere SQLite, CLI de modelos, subagentes efímeros, servicios ni cambios de configuración. No presupone disponibilidad en segundo plano. Si faltan herramientas, permisos locales o evidencia, comunica el bloqueo sin simular el ciclo ni reenviar por otra vía.
+Para una tarea acotada de lectura con datos sintéticos o saneados. El central inicia una vez. El ejecutor y el verificador se envían directamente las revisiones. El central termina el turno y consolida al recibir el cierre. No requiere SQLite, CLI de modelos, subagentes efímeros, servicios ni cambios de configuración. No presupone disponibilidad en segundo plano. Si faltan herramientas, permisos locales o evidencia, comunica el bloqueo sin simular el ciclo ni reenviar por otra vía.
 
 ## Preparación
 
@@ -30,7 +30,7 @@ Comprueba la procedencia mediante el evento nativo de recepción. Usa send_messa
 | Revisor | verify al central | Solo tras recalcular sobre originales y comprobar cada criterio. Incluye dictamen, historial de correcciones, evidencias e identificadores conocidos. |
 | Especialista | block al central | Obstáculo o límite agotado con discrepancias pendientes. Nunca equivale a aprobación. |
 
-El central observa con wait_threads y read_thread sin actuar como intermediario. Comprueba los dos extremos tras cada envío y conserva la diferencia entre enviados, recibidos y verificados. El retorno puede entrar en el turno central aún activo o en otro nuevo. Si el chat está ocupado con otra tarea, no lo interrumpas. Tras verify o block cierra el ciclo, no reutilices una autorización antigua. No prolongues la ejecución por silencio. Si faltan evidencias informa estado pendiente. La conformidad del revisor no permite fusionar, instalar ni publicar.
+Todos aplican [reposo por eventos](EVENTS.md). Finaliza cada turno tras el envío. El central comprueba los extremos al recibir verify o block. El retorno puede entrar en el turno central aún activo o en otro nuevo. Si el chat está ocupado con otra tarea, no lo interrumpas. Tras verify o block cierra el ciclo, no reutilices una autorización antigua. No prolongues la ejecución por silencio. Si faltan evidencias informa estado pendiente. La conformidad del revisor no permite fusionar, instalar ni publicar.
 
 ## Ayudante local opcional
 
