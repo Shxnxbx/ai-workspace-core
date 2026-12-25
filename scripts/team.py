@@ -22,9 +22,10 @@ def label(value):
 def compose(*, task, revision, authorized, complete, checked, available, active,
             linked=False, independent=False, high_impact=False, changed=False,
             failed=False, repairs=0, question=False, conflict=False, parallel=False,
-            pending_review=False, review=None):
+            pending_review=False, review=None, disjoint=False):
     """Use a fresh trusted snapshot for one project/task. Never infer consent."""
-    require(label(task) and label(revision))
+    require(label(task) and label(revision) and type(disjoint) is bool)
+    require(not disjoint or (question and parallel))
     require(all(type(v) is bool for v in (checked, question, conflict, parallel,
                                           pending_review, independent, high_impact)))
     require(isinstance(available, list) and set(available) <= ROLES)
@@ -64,6 +65,8 @@ def compose(*, task, revision, authorized, complete, checked, available, active,
         return plan("blocked")
     if decision.route == "blocked":
         return plan("blocked", ["verifier"])
+    if disjoint and complete and not (failed or conflict):
+        return plan("delegate", ["researcher", "implementer"])
     if question:
         return plan("delegate", ["researcher"])
     if decision.route == "gather":

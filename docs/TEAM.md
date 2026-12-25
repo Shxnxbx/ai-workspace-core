@@ -9,6 +9,12 @@ Al crecer la complejidad, el controlador recompone el equipo en el mismo turno a
 - independent o high_impact exigen verificación independiente del resultado. Conserva pending_review devuelto entre decisiones y revisiones de la misma tarea, incluso al retomar. No pierdas esta obligación al simplificar. Si falta historial, reconcilia antes de continuar.
 - Tras comprobar un dictamen favorable real, aporta review con task, revision, authors (todos los IDs de autor), reviewer y evidence. El controlador comprueba origen, identidad, alcance y evidencia. El selector solo valida campos. Descarta dictámenes si cambian contrato o artefacto. Un rechazo mantiene la revisión y exige resolver los hallazgos antes del cierre.
 
+## Trabajo simultáneo
+
+Agrupa comprobaciones pequeñas en una sola sesión. Que puedan separarse no justifica activar perfiles. Mantén question y parallel en false si la vía directa cubre los criterios. Para comparar costes en un ensayo controlado resuelve team_trial.
+
+Activa disjoint solo si question y parallel son necesarios, tienen fuentes suficientes y entregas independientes sin escrituras compartidas, y hay beneficio material de calidad o plazo. El selector puede proponer researcher e implementer juntos. No lances una pareja parcial si falta autorización o capacidad. Aplica la misma conciliación a ambos. Si queda un trabajo breve cierra los encargos terminados y vuelve a la vía directa. Las revisiones exigidas siguen pendientes.
+
 ## Ejecución
 
 Usa identificadores nativos canónicos, nunca alias ni nombres visibles. Comprueba que distintas identidades representan participantes independientes. Si no se puede comprobar, mantén la revisión pendiente.
