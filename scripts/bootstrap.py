@@ -34,7 +34,7 @@ def inspect_core(blob, keys):
     manifest = blob("manifest.json")
     data = json.loads(manifest, object_pairs_hook=unique)
     version = data["version"]
-    if version not in ("0.23.0", VERSION):
+    if version not in ("0.23.0", "0.24.0", VERSION):
         raise ValueError("Unsupported core")
     guide = blob("AGENTS.md").decode("utf-8").splitlines()
     if not guide or guide[0] != "# Core universal v" + version:

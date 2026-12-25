@@ -3,6 +3,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = (
+    "scripts/team.py", "docs/TEAM.md",
     "scripts/bootstrap.py", "docs/BOOTSTRAP.md",
     "manifest.json", "docs/POINTERS.md", "scripts/resolve.py",
     "docs/EVENTS.md", "scripts/event_cycle.mjs",
