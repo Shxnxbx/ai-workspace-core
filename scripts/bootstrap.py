@@ -1,6 +1,7 @@
 """Initialize a project with an exclusive, revision-pinned core pointer."""
 import argparse
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -15,10 +16,14 @@ def github(repo, sha, directory):
     if not re.fullmatch("[0-9a-f]{40}", sha):
         raise ValueError("Specify a trusted full commit SHA")
 
-    def git(*args):
-        return subprocess.check_output(["git", "-C", str(directory), *args], timeout=90)
+    # Never inherit repository redirection, templates or injected Git options.
+    env = {k: v for k, v in os.environ.items() if not k.upper().startswith("GIT_")}
+    env["GIT_TERMINAL_PROMPT"] = "0"
 
-    git("init", "--bare", "--quiet")
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=directory, env=env, timeout=90)
+
+    git("init", "--bare", "--quiet", "--template=")
     git("fetch", "--quiet", "--no-tags", "--depth=1", "https://github.com/" + repo + ".git", sha)
     if git("rev-parse", "FETCH_HEAD^{commit}").decode().strip() != sha:
         raise ValueError("Unexpected revision")
@@ -83,7 +88,7 @@ if __name__ == "__main__":
     parser.add_argument("project")
     parser.add_argument("repo")
     parser.add_argument("sha")
-    parser.add_argument("keys", nargs="*", choices=None)
+    parser.add_argument("keys", nargs="*")
     parser.add_argument("--apply", action="store_true")
     try:
         print(json.dumps(initialize(**vars(parser.parse_args()))))
