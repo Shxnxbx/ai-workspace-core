@@ -17,6 +17,8 @@ Activa disjoint solo si question y parallel son necesarios, tienen fuentes sufic
 
 ## Ejecución
 
+Antes de abrir sesiones resuelve activation para elegir cálculo local, lote, reutilización comprobada o sesión nueva. Conserva los controles de este protocolo.
+
 Usa identificadores nativos canónicos, nunca alias ni nombres visibles. Comprueba que distintas identidades representan participantes independientes. Si no se puede comprobar, mantén la revisión pendiente.
 
 1. stop, blocked y recheck impiden iniciar agentes. Informa del obstáculo concreto. gather, direct, focused y repair se resuelven localmente. Antes de cualquier transición concilia reconcile con la actividad real. Nunca canceles, dupliques ni reutilices trabajo incompatible. Si falta confirmación de entrega, detente.

@@ -7,8 +7,9 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.26.0"
+VERSION = "0.27.0"
 EXPECTED = {
+    "activation": ("docs/ACTIVATION.md", ()),
     "team_trial": ("docs/TEAM_TRIAL.md", ()),
     "team": ("docs/TEAM.md", ()),
     "peer_reference": ("docs/PEER_REFERENCE.md", ()),

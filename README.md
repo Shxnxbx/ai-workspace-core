@@ -1,4 +1,6 @@
-# AI Workspace Core — v0.26.0
+# AI Workspace Core — v0.27.0
+
+[Coste de activación, lotes y cálculo local](docs/ACTIVATION.md).
 
 [Comparación de cuatro escenarios frente a la directa](docs/TEAM_TRIAL.md).
 
