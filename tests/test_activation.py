@@ -114,6 +114,29 @@ class ActivationTests(unittest.TestCase):
         done = team.compose(**f, review=review | dict(revision="r2", verdict="pass"))
         self.assertEqual((done["action"], done["rejected_revision"]), ("finish", None))
 
+    def test_rejected_rollback(self):
+        state = {}
+        for revision, verdict in [("a","reject"), ("b","reject"), ("a","pass")]:
+            review = dict(task="p/t", revision=revision, authors=["A"], reviewer="B",
+                          evidence="trace", verdict=verdict)
+            facts = self.facts | dict(question=False, checked=True, revision=revision)
+            out = team.compose(**facts, **state, review=review)
+            state = {k:out[k] for k in ("pending_review","rejected_revision","rejected_revisions")}
+            self.assertTrue(out["pending_review"])
+            self.assertEqual(out["action"], "repair")
+        self.assertEqual(state["rejected_revisions"], ["a","b"])
+
+    def test_verification_inventory_identity(self):
+        req = dict(source="remote_repo", operation="read", high_stakes=True)
+        tool = dict(id="git", provider="one", modes=["read"], available=True,
+                    capabilities=["remote_git"], incremental_cost="none")
+        alt = tool | dict(id="remote", provider="two", capabilities=["authenticated_git_cli"])
+        for bad in (dict(id=" "), dict(provider=" "), dict(id=" remote"), dict(provider="one ")):
+            with self.assertRaises(ValueError):
+                activation.plan(self.facts, request=req, inventory=[tool,alt | bad])
+        out = activation.plan(self.facts, request=req, inventory=[tool,alt | dict(provider="ONE")])
+        self.assertEqual(out["action"], "blocked")
+
     def test_receipts_only_skip_identical_context(self):
         first = resolve.delivery(["team"], context="session@revision")
         key = first["docs/TEAM.md"]["receipt"]

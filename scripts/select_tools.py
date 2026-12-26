@@ -36,9 +36,10 @@ def validate_inventory(inventory):
         if not isinstance(tool, dict):
             raise ValueError("Invalid tool")
         name, provider = tool.get("id"), tool.get("provider")
-        if not isinstance(name, str) or not name or name in ids or not isinstance(provider, str) or not provider:
+        if (not isinstance(name, str) or not name or name.strip() != name or name.casefold() in ids
+                or not isinstance(provider, str) or not provider or provider.strip() != provider):
             raise ValueError("Duplicate or invalid id/provider")
-        ids.add(name)
+        ids.add(name.casefold())
         for key in ("capabilities", "modes"):
             vals = tool.get(key)
             if not isinstance(vals, list) or not vals or any(not isinstance(x, str) or not x for x in vals):
@@ -70,7 +71,8 @@ def plan(request, inventory):
         return min((caps.index(cap) for cap in tool["capabilities"] if cap in caps), default=len(caps)), len(tool["modes"]), tool["id"]
     def eligible(caps, mode, exclude_provider=None):
         matching = [t for t in tools if t["available"] and mode in t["modes"] and
-                    any(c in caps for c in t["capabilities"]) and t["provider"] != exclude_provider]
+                    any(c in caps for c in t["capabilities"]) and
+                    (exclude_provider is None or t["provider"].casefold() != exclude_provider.casefold())]
         allowed = [t for t in matching if t["incremental_cost"] in {"none", "approved"}]
         return sorted(allowed, key=lambda t: rank(t, caps, mode)), matching
     usable, matching = eligible(priorities, op)

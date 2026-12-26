@@ -3,7 +3,7 @@
   "routes": {
     "migration_027": {
       "path": "docs/MIGRATION_027.md",
-      "sha256": "729850467275e619fa80907ac0ec4ca5bb2b99378d8377fdf3c6b7220014c6be"
+      "sha256": "f2d76e189fbcdb5ab71d54ba8d344c5cb5480cb4c91dee035dfc3ea65c2fa837"
     },
     "activation": {
       "path": "docs/ACTIVATION.md",
@@ -18,7 +18,7 @@
     },
     "team": {
       "path": "docs/TEAM.md",
-      "sha256": "a71e1605814a1286c5b84f11bf33c405294dbe7b90446a61e49b2a7ae845d364"
+      "sha256": "8ba7a365d130b9f28a3c24c72cb3044dc1eafc533fdfa189766b9f8157042783"
     },
     "peer_reference": {
       "path": "docs/PEER_REFERENCE.md",

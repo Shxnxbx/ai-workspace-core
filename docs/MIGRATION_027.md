@@ -4,7 +4,7 @@ Para integraciones de 0.26 y de la propuesta inicial 0.27. Conserva los permisos
 
 ## Solicitud y herramientas
 
-El controlador pasa la solicitud original completa en request, junto con inventory y client_compatible. Sin solicitud solo se conserva el uso anterior de team y los cálculos locales sobre datos autorizados. No omitas una solicitud existente. Una escritura necesita authorized explícito. Si la selección de herramientas devuelve un bloqueo, falta de acceso o coste pendiente, el plan no puede iniciar, optimizar ni terminar. La ausencia de inventario se trata como inventario vacío para esa comprobación.
+El controlador pasa la solicitud original completa en request, junto con inventory y client_compatible. Sin solicitud solo se conserva el uso anterior de team y los cálculos locales sobre datos autorizados. No omitas una solicitud existente. Una escritura necesita authorized explícito. Si la selección de herramientas devuelve un bloqueo, falta de acceso o coste pendiente, el plan no puede iniciar, optimizar ni terminar. Identificadores y proveedores deben ser canónicos, no vacíos y sin espacios exteriores. Los proveedores que solo difieren en mayúsculas no son independientes. La ausencia de inventario se trata como inventario vacío para esa comprobación.
 
 Ejemplo de entrada para python -B scripts/activation.py con dos consultas independientes ya autorizadas:
 
@@ -28,7 +28,7 @@ Un review sin verdict ya no acredita aprobación. Ejemplo de dictamen completo t
 
     {"task":"p/t","revision":"r1","authors":["A"],"reviewer":"B","evidence":"dictamen-verificado","verdict":"pass"}
 
-Guarda pending_review y rejected_revision del resultado por tarea. Si verdict es reject, concilia, corrige y verifica sobre una nueva revisión. No vuelvas a solicitar el dictamen del mismo artefacto. Los clientes que validan una lista cerrada de campos de salida deben aceptar rejected_revision y, cuando corresponda, tool_status y verification_required.
+Guarda pending_review, rejected_revision y la lista completa rejected_revisions del resultado por tarea. Conserva la lista tras el cierre y al volver a revisiones anteriores. Si verdict es reject, concilia, corrige y verifica sobre una nueva revisión. No vuelvas a solicitar el dictamen del mismo artefacto. Los clientes que validan una lista cerrada de campos de salida deben aceptar rejected_revision, rejected_revisions y, cuando corresponda, tool_status y verification_required.
 
 ## Referencias numéricas y contexto
 

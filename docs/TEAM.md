@@ -13,7 +13,7 @@ Tras comprobar permisos, revisión vigente y disponibilidad, reúne primero el c
 
 ## Trabajo simultáneo
 
-Conserva pending_review y rejected_revision por tarea entre eventos. Un reject de la revisión actual exige reparación y, si ya se intentó, bloquea la repetición. Concilia primero los encargos activos. No retires la marca ante un pass sobre el mismo artefacto. Tras resolver el hallazgo cambia revision a la nueva base comprobada, descarta el dictamen antiguo y conserva la marca hasta la nueva revisión favorable. Un dictamen incompleto bloquea el cierre. El controlador conserva el historial y acredita los cambios.
+Conserva pending_review, rejected_revision y el historial rejected_revisions por tarea entre eventos. Mantén el historial incluso tras un cierre para impedir que volver a una base rechazada borre la obligación. Un reject de la revisión actual exige reparación y, si ya se intentó, bloquea la repetición. Concilia primero los encargos activos. No retires la marca ante un pass sobre el mismo artefacto. Tras resolver el hallazgo cambia revision a la nueva base comprobada, descarta el dictamen antiguo y conserva la marca hasta la nueva revisión favorable. Un dictamen incompleto bloquea el cierre. El controlador conserva el historial y acredita los cambios.
 
 Agrupa comprobaciones pequeñas en una sola sesión. Que puedan separarse no justifica activar perfiles. Mantén question y parallel en false si la vía directa cubre los criterios. Para comparar costes en un ensayo controlado resuelve team_trial.
 
