@@ -47,7 +47,7 @@ def measure(raw, seconds, expected, seen):
     require(seconds > 0 and usage["output"] > 0)
     seen.add(tid)
     try:
-        answer = json.loads(message, object_pairs_hook=quality_usage.unique)
+        answer = quality_usage.exact_json(message)
         passed = evaluate.equal(answer, expected)
     except (ValueError, RecursionError):
         passed = False

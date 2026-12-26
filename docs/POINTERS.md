@@ -1,5 +1,12 @@
 # Carga selectiva
 
+Para consultas sucesivas usa la misma clave de contexto local que identifique proyecto, sesión y SHA. Guarda los recibos solo de textos que sigan presentes en esa conversación.
+
+    python -B scripts/resolve.py team --context SESION-PROYECTO-SHA
+    python -B scripts/resolve.py activation --context SESION-PROYECTO-SHA --loaded RECIBO
+
+La respuesta JSON contiene ruta, receipt y text de cada módulo nuevo. Repite --loaded por recibo. Se valida el árbol completo antes de omitir texto por coincidencia de raíz, versión, contexto, ruta y contenido. Un recibo no acredita permisos ni presencia del texto. Descártalo al cambiar alcance, sesión, revisión o perder contexto. Para una sola consulta pide conjuntamente las claves sin recibos.
+
 En cada cambio revisa si añade o modifica módulos. Registra toda guía de docs y playbooks y todo perfil de agents en EXPECTED y manifest.json con dependencias y huella. Ejecuta scripts/validate.py. Para iniciar proyectos resuelve bootstrap.
 
 El selector local contrasta cada clave con la ruta y dependencias permitidas en EXPECTED. Revisa este contrato por separado al ampliar el catálogo. En acceso remoto manual comprueba también la correspondencia antes de usar el texto.
