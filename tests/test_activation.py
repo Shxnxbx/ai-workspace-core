@@ -136,6 +136,10 @@ class ActivationTests(unittest.TestCase):
                 activation.plan(self.facts, request=req, inventory=[tool,alt | bad])
         out = activation.plan(self.facts, request=req, inventory=[tool,alt | dict(provider="ONE")])
         self.assertEqual(out["action"], "blocked")
+        for alias in ("direct", "DIRECT", "Direct"):
+            shadow = alt | dict(id=alias, capabilities=["official_docs"])
+            out = activation.plan(self.facts, request=req | dict(source="provided"), inventory=[shadow])
+            self.assertEqual(out["action"], "blocked")
 
     def test_receipts_only_skip_identical_context(self):
         first = resolve.delivery(["team"], context="session@revision")

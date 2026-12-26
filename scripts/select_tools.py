@@ -66,7 +66,8 @@ def plan(request, inventory):
     tools = inventory[:]
     if op == "read" and source == "provided":
         tools = [{"id": "direct", "provider": "direct", "capabilities": ["direct"], "modes": ["read"],
-                  "available": True, "incremental_cost": "none"}] + [t for t in tools if t["id"] != "direct"]
+                  "available": True, "incremental_cost": "none"}] + [
+                      t for t in tools if t["id"].casefold() != "direct"]
     def rank(tool, caps, mode):
         return min((caps.index(cap) for cap in tool["capabilities"] if cap in caps), default=len(caps)), len(tool["modes"]), tool["id"]
     def eligible(caps, mode, exclude_provider=None):
