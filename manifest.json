@@ -3,7 +3,7 @@
   "routes": {
     "activation": {
       "path": "docs/ACTIVATION.md",
-      "sha256": "2c803e005ece5bbe97617b19d6d97f9f88255be9ba53e72d98e5e6fe7556e5ff"
+      "sha256": "dd124d09c78b96228d8ca46dac4099580c6ccf9429dd88f1bb9d26b0fe1141ed"
     },
     "team_trial": {
       "path": "docs/TEAM_TRIAL.md",

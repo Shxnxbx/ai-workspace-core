@@ -1,6 +1,7 @@
 """Advisory dispatch only. No sessions, permissions, files or configuration changes."""
 import json
 import sys
+from decimal import Decimal
 
 if __package__:
     from . import direct_trial, evaluate, focus, quality_usage, team
@@ -10,9 +11,24 @@ else:
 require = team.require
 
 
+def check_json(value):
+    if isinstance(value, Decimal):
+        require(value.is_finite())
+    elif type(value) is list:
+        for item in value:
+            check_json(item)
+    elif type(value) is dict:
+        for key, item in value.items():
+            require(type(key) is str)
+            check_json(item)
+    else:
+        require(value is None or type(value) in (str, bool, int))
+
+
 def deterministic(operation, values):
     """Closed set of pure operations on already authorized JSON data."""
     require(isinstance(values, list))
+    check_json(values)
     if operation == "count":
         return len(values)
     if operation == "sum_integers":
@@ -20,7 +36,6 @@ def deterministic(operation, values):
         return sum(values)
     if operation == "equal":
         require(len(values) == 2)
-        json.dumps(values, allow_nan=False)
         return evaluate.equal(*values)
     raise ValueError("Unsupported deterministic operation")
 
@@ -61,7 +76,7 @@ def plan(facts, *, self_contained=False, isolated=False, idle=None,
 
 
 if __name__ == "__main__":
-    data = json.load(sys.stdin, object_pairs_hook=quality_usage.unique)
+    data = json.load(sys.stdin, object_pairs_hook=quality_usage.unique, parse_float=Decimal)
     if "values" in data:
         output = deterministic(**data)
     else:

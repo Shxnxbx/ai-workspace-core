@@ -2,6 +2,8 @@
 
 Ante una consulta simple, comprueba y termina. Si ya hay datos autorizados y una operación exacta, usa directamente el programa existente. scripts/activation.py acepta por entrada estándar {"operation":"sum_integers","values":[2,3]}. También admite count de elementos y equal de dos valores JSON con tipos estrictos. Para rutas, huellas, versiones, pruebas y trazas usa resolve, validate, herramientas de pruebas y token_usage. La ejecución local no llama al modelo. El turno que decide usarla sí consume tokens.
 
+La CLI conserva decimales como Decimal. En la API usa Decimal desde el texto original. Se rechazan float binarios y valores no finitos. equal distingue enteros, decimales y booleanos.
+
 Antes de abrir un especialista usa plan con facts de team y señales del controlador. Solo localmente, sin mensajes ni permisos implícitos. Si falta autorización, evidencia, verificación o hay trabajo activo, respeta la decisión de team. No conviertas una recomendación en aprobación.
 
 - self_contained exige lectura sin herramientas, datos y criterios completos, sin dependencias externas, políticas de plugins necesarias ni acceso a archivos. Para una consulta al investigador, cli propone opciones temporales de reducción solo en procesos nuevos compatibles. Mantén aislamiento, reglas, memoria y límites de delegación. Si falta alguna capacidad conserva el modo normal o detente. Nunca cambies configuraciones ni desactives protecciones.
