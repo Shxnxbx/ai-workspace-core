@@ -2,6 +2,7 @@
 import argparse
 import json
 import math
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 import re
 
@@ -54,6 +55,17 @@ def compare(before, after):
             "saved": {k: round(old[k] - new[k], 4) for k in old},
             "total_percent_saved": round(100 * (old["total"] - new["total"]) / old["total"], 2),
             "scope": "Reported pair only. Check run settings and coverage independently. Not cost."}
+
+
+def exact_json(message):
+    def reject_constant(value):
+        raise ValueError("Non-finite number")
+
+    try:
+        return json.loads(message, object_pairs_hook=unique, parse_float=Decimal,
+                          parse_constant=reject_constant)
+    except InvalidOperation as error:
+        raise ValueError("Invalid decimal") from error
 
 
 def unique(items):

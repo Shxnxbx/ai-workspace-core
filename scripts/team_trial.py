@@ -1,10 +1,11 @@
 """Score controlled paired regression-vector trials, without executing model output."""
-import json
 import math
+import json
 
 if __package__:
-    from . import packet_trial, quality_usage
+    from . import evaluate, packet_trial, quality_usage
 else:
+    import evaluate
     import packet_trial
     import quality_usage
 
@@ -16,6 +17,7 @@ LAYOUT = {"simple": (CENTRAL,), "growth": (CENTRAL, ("researcher",)),
 
 
 def canonical(obj):
+    """Compatibility for prior JSON callers only. Scoring uses strict equality."""
     return json.dumps(obj, sort_keys=True, allow_nan=False, ensure_ascii=True)
 
 
@@ -58,7 +60,7 @@ def compare(case, expected, direct, team, seen):
                 counters = quality_usage.usage(dict(usage=usage, seconds=end-start))
                 for key in totals:
                     totals[key] += counters[key]
-                result = json.loads(message, object_pairs_hook=quality_usage.unique)
+                result = quality_usage.exact_json(message)
                 require(isinstance(result, dict) and result and not (result.keys() & outputs.keys()))
                 require(set(result) == set(assigned))
                 outputs.update(result)
@@ -73,7 +75,7 @@ def compare(case, expected, direct, team, seen):
                 actual = outputs[key]
                 require(isinstance(actual, list) and len(actual) == len(vectors))
                 checks += len(vectors)
-                passed += sum(canonical(a) == canonical(b) for a, b in zip(actual, vectors))
+                passed += sum(evaluate.equal(a, b) for a, b in zip(actual, vectors))
         reports[mode] = dict(**totals, seconds=round(previous-first, 3),
                              stage_seconds=round(wall, 3), sessions=sessions,
                              passed=passed, checks=checks)

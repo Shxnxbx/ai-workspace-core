@@ -1,8 +1,12 @@
 # Estado del núcleo
 
-## 0.26.0 en revisión
+## 0.27.0 en revisión
 
-Comparación por etapas y composición simultánea opcional. Se prioriza la vía directa en comprobaciones breves. Pendiente de promoción.
+Correcciones de activación, control de rechazos y carga por recibos. Para cambios de contrato resuelve migration_027. Reanudación con ahorro real pendiente de medición.
+
+## 0.26.0
+
+Comparación por etapas y composición simultánea opcional. Se prioriza la vía directa en comprobaciones breves. Integrada en main.
 
 ## 0.25.0
 

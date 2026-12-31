@@ -1,13 +1,24 @@
 {
-  "version": "0.26.0",
+  "version": "0.27.0",
   "routes": {
+    "migration_027": {
+      "path": "docs/MIGRATION_027.md",
+      "sha256": "f2d76e189fbcdb5ab71d54ba8d344c5cb5480cb4c91dee035dfc3ea65c2fa837"
+    },
+    "activation": {
+      "path": "docs/ACTIVATION.md",
+      "sha256": "b919e79e24a3af978bbcadb81bc4fe395e20d3ba2f63b728b5653d0ee79a2af5",
+      "requires": [
+        "team"
+      ]
+    },
     "team_trial": {
       "path": "docs/TEAM_TRIAL.md",
-      "sha256": "32da69b569e336b80e67e155141019867fbd2c2c71e0f877f68bb81af44b5f1d"
+      "sha256": "4b95e40a0639df26a4e12222d191680034bbe2e83790721bf22a7e080bab248b"
     },
     "team": {
       "path": "docs/TEAM.md",
-      "sha256": "09f8863bbd73df2de8861a2886e9f41d9a0247fabb79b8bf114e4d1966152a0b"
+      "sha256": "8ba7a365d130b9f28a3c24c72cb3044dc1eafc533fdfa189766b9f8157042783"
     },
     "peer_reference": {
       "path": "docs/PEER_REFERENCE.md",
@@ -35,7 +46,7 @@
     },
     "direct": {
       "path": "docs/DIRECT.md",
-      "sha256": "b6e37aad456008b9d7f96218f9ea4d586781ebb48f683b85f79b333d5b67df67"
+      "sha256": "6f91c02d2d1bcadcab0116ce97a10b841830ed96e7adf71cbd5a9e55218bf47d"
     },
     "efficiency": {
       "path": "docs/EFFICIENCY.md",
@@ -63,7 +74,7 @@
     },
     "pointers": {
       "path": "docs/POINTERS.md",
-      "sha256": "4daa581610f2ae2da3e48267e5fbb25c7a46737ac5cf07b43088336b5d019eef"
+      "sha256": "e3999b51155f5ff333f03aea62c06d411c316df175599d4941e8c319f1dde76a"
     },
     "release_011": {
       "path": "docs/RELEASE_011.md",
@@ -79,7 +90,7 @@
     },
     "bootstrap": {
       "path": "docs/BOOTSTRAP.md",
-      "sha256": "6e09ad8b1e4fbee20c24e18785bf428739bd9f2e8af60e27173655e781529195"
+      "sha256": "56fa35c4d2fd69659f2052a5231267a5b7b63d842903c664c9e2d9290a2e5bc6"
     },
     "change": {
       "path": "playbooks/change.md",

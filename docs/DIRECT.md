@@ -2,6 +2,8 @@
 
 Empieza con la forma directa más razonable para el trabajo. Si las preguntas son compatibles y se conocen juntas, incluye también una referencia directa agrupada. No atribuyas a la herramienta las ventajas de abrir menos sesiones. Si un cálculo determinista ya resuelve la tarea, úsalo directamente fuera del ensayo.
 
+Para measure y replay conserva decimales de referencia con Decimal desde el texto original. La comparación exacta distingue enteros, decimales y booleanos. Los float binarios no son referencias decimales válidas.
+
 ## Condiciones
 
 - Solo lectura y respuestas JSON verificables contra un oráculo independiente. Fija antes de empezar proyectos autorizados, revisiones, versiones, preguntas, criterios, fuentes, opciones, orden y número de rondas. Conserva los detalles particulares fuera del núcleo.

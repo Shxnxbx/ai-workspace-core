@@ -2,6 +2,8 @@
 
 Para comparar el coste de distribuir validaciones de software usa scripts.team_trial.compare. Trabaja sobre código revisado en una revisión fija, con datos saneados y de bajo riesgo. Fija primero las entradas, resultados de referencia, modelo, esfuerzo, permisos y límite de intentos. No omitas revisiones obligatorias en la directa.
 
+Usa Decimal desde el texto original para referencias decimales. La comparación exacta distingue decimales, enteros y booleanos, también en estructuras anidadas.
+
 Cada modalidad recibe las mismas entradas y produce un objeto JSON que asocia identificadores de grupos con listas ordenadas de resultados. La directa agrupa la etapa en una sesión central. El equipo conserva la vía central o distribuye grupos independientes. Alterna el orden de las modalidades. No ejecutes texto producido por el modelo.
 
 | Caso | Etapas del equipo |

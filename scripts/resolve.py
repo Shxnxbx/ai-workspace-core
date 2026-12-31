@@ -7,8 +7,10 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.26.0"
+VERSION = "0.27.0"
 EXPECTED = {
+    "migration_027": ("docs/MIGRATION_027.md", ()),
+    "activation": ("docs/ACTIVATION.md", ("team",)),
     "team_trial": ("docs/TEAM_TRIAL.md", ()),
     "team": ("docs/TEAM.md", ()),
     "peer_reference": ("docs/PEER_REFERENCE.md", ()),
@@ -99,14 +101,39 @@ def resolve(keys, root=ROOT, *, version=VERSION):
     return result
 
 
+def delivery(keys, *, context, loaded=(), root=ROOT):
+    """Revalidate all dependencies, suppress only receipts from the same context."""
+    if not isinstance(context, str) or not context.strip():
+        raise ValueError("Missing session and revision scope")
+    modules = resolve(keys, root)
+    receipts = set(loaded)
+    if any(not re.fullmatch("[0-9a-f]{64}", s) for s in receipts):
+        raise ValueError("Invalid receipt")
+    result = {}
+    for path, body in modules.items():
+        scope = json.dumps([str(root), VERSION, context, path, body], ensure_ascii=False)
+        receipt = hashlib.sha256(scope.encode()).hexdigest()
+        if receipt not in receipts:
+            result[path] = {"receipt": receipt, "text": body}
+    return result
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("keys", nargs="+")
     parser.add_argument("--paths", action="store_true")
+    parser.add_argument("--context")
+    parser.add_argument("--loaded", action="append", default=[])
     args = parser.parse_args()
     try:
-        modules = resolve(args.keys)
-        output = "\n".join(modules if args.paths else modules.values())
+        if args.context is not None or args.loaded:
+            if args.paths:
+                parser.error("--paths cannot issue receipts")
+            output = json.dumps(delivery(args.keys, context=args.context, loaded=args.loaded),
+                                ensure_ascii=False, separators=(",", ":"))
+        else:
+            modules = resolve(args.keys)
+            output = "\n".join(modules if args.paths else modules.values())
         sys.stdout.buffer.write(output.encode("utf-8"))
     except (ValueError, KeyError, TypeError, AttributeError, OSError, RuntimeError) as error:
         parser.error(str(error))
